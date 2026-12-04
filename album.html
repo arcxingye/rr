@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>图集 · 9 张</title>
+    <style type="text/css">
+        html,
+        body {
+            margin: 0;
+            min-height: 100%;
+            background: #111114;
+            color: #f0f0f2;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        header {
+            padding: 16px 16px 10px;
+        }
+
+        header h1 {
+            margin: 0 0 6px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        header p {
+            margin: 0;
+            font-size: 12px;
+            color: #7c7c88;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3px;
+            padding: 0 3px;
+        }
+
+        .cell {
+            position: relative;
+            aspect-ratio: 1;
+            border: 0;
+            padding: 0;
+            margin: 0;
+            background: linear-gradient(135deg, #2a2a31, #1a1a1f);
+            background-size: cover;
+            background-position: center;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .cell::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, .12);
+            transition: background .18s;
+        }
+
+        .cell:active::after {
+            background: rgba(0, 0, 0, .34);
+        }
+
+        .cell:first-child {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .cell:first-child::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 54px;
+            height: 54px;
+            margin: -27px 0 0 -27px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .9);
+            z-index: 2;
+        }
+
+        .cell:first-child span {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            z-index: 3;
+            margin: -9px 0 0 -5px;
+            border-style: solid;
+            border-width: 9px 0 9px 15px;
+            border-color: transparent transparent transparent #16171c;
+        }
+
+        footer {
+            padding: 16px;
+            font-size: 12px;
+            color: #6c6c78;
+            line-height: 1.7;
+        }
+
+        video.scare {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: #000;
+            z-index: 9;
+        }
+
+        video.scare::-webkit-media-controls-enclosure {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body data-trap="album">
+    <div data-hide>
+        <header>
+            <h1>夏日 · 图集</h1>
+            <p>9 张 · 查看全部</p>
+        </header>
+        <div class="grid" id="grid"></div>
+        <footer>长按可保存原图，左右滑动切换</footer>
+    </div>
+
+    <script src="assets/trap.js"></script>
+    <script type="text/javascript">
+        var MAX = 9;
+        var grid = document.getElementById("grid");
+
+        for (var i = 0; i < MAX; i++) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "cell";
+            // 每格一张，加随机参数避免命中同一张缓存
+            b.style.backgroundImage = "url(https://www.loliapi.com/acg/?r=" + i + Date.now() % 100000 + ")";
+            if (i === 0) {
+                var s = document.createElement("span");
+                b.appendChild(s);
+            }
+            grid.appendChild(b);
+        }
+    </script>
+</body>
+
+</html>

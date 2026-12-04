@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>可以拿来钓鱼的页面</title>
+    <style type="text/css">
+        :root {
+            --bg: #fbfbfc;
+            --card: #fff;
+            --line: #e7e7ec;
+            --ink: #17171c;
+            --muted: #7b7b88;
+            --red: #e0384f;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        main {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 40px 18px 60px;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin: 0 0 8px;
+            letter-spacing: -.01em;
+        }
+
+        .sub {
+            margin: 0 0 6px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .note {
+            margin: 0 0 30px;
+            font-size: 12.5px;
+            color: #9a9aa6;
+        }
+
+        h2 {
+            font-size: 13px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin: 34px 0 12px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+            gap: 14px;
+        }
+
+        .item {
+            display: block;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            transition: border-color .16s, transform .16s;
+        }
+
+        .item:hover {
+            border-color: #d2d2da;
+            transform: translateY(-2px);
+        }
+
+        .shot {
+            position: relative;
+            height: 148px;
+            overflow: hidden;
+            background: #f2f2f5;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .shot iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 200%;
+            border: 0;
+            transform: scale(.5);
+            transform-origin: 0 0;
+            pointer-events: none;
+        }
+
+        .body {
+            padding: 12px 14px 14px;
+        }
+
+        .body b {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+
+        .body span {
+            font-size: 12.5px;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+
+        .tag {
+            display: inline-block;
+            margin-top: 9px;
+            font-size: 11px;
+            color: #8b8b98;
+            background: #f3f3f6;
+            border-radius: 4px;
+            padding: 2px 7px;
+        }
+
+        .list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 13.5px;
+            color: #45454f;
+        }
+
+        .list li {
+            padding: 9px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .list li:last-child {
+            border-bottom: 0;
+        }
+
+        .list code {
+            font-family: ui-monospace, Consolas, monospace;
+            font-size: 12px;
+            background: #f2f2f5;
+            padding: 1px 6px;
+            border-radius: 4px;
+        }
+
+        .list b {
+            color: var(--ink);
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 34px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        @media (max-width: 480px) {
+            main {
+                padding: 28px 14px 46px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>可以拿来钓鱼的页面</h1>
+        <p class="sub">全部点一下就直接开播，播完再跳二维码页。下面是实时预览，点卡片进真页面。</p>
+        <p class="note">预览里跑的是同一份文件，只是禁用了指针事件。</p>
+
+        <h2>伪装页</h2>
+        <div class="grid">
+            <a class="item" href="verify.html">
+                <div class="shot"><iframe src="verify.html" sandbox="allow-scripts allow-same-origin" title=""></iframe></div>
+                <div class="body"><b>Cloudflare 人机验证</b><span>一个勾选框，点完「验证通过」就开播。</span><span class="tag">最常见的假门</span></div>
+            </a>
+            <a class="item" href="player.html">
+                <div class="shot"><iframe src="player.html" sandbox="allow-scripts allow-same-origin" title=""></iframe></div>
+                <div class="body"><b>视频站播放器</b><span>封面、时长、播放量都齐了，只剩你没点。</span><span class="tag">B 站风</span></div>
+            </a>
+            <a class="item" href="doc.html">
+                <div class="shot"><iframe src="doc.html" sandbox="allow-scripts allow-same-origin" title=""></iframe></div>
+                <div class="body"><b>网盘分享</b><span>文件名、大小、提取码一应俱全。</span><span class="tag">资源号常用</span></div>
+            </a>
+            <a class="item" href="album.html">
+                <div class="shot"><iframe src="album.html" sandbox="allow-scripts allow-same-origin" title=""></iframe></div>
+                <div class="body"><b>图集九宫格</b><span>九张图拼成瀑布，点谁都行。</span><span class="tag">要配图</span></div>
+            </a>
+            <a class="item" href="Random/m/c.html">
+                <div class="shot"><iframe src="Random/m/c.html" sandbox="allow-scripts allow-same-origin" title=""></iframe></div>
+                <div class="body"><b>群聊卡片</b><span>朋友发来一条视频，顺手点开。</span><span class="tag">微信截图感</span></div>
+            </a>
+            <a class="item" href="Random/m/s.html">
+                <div class="shot"><iframe src="Random/m/s.html" sandbox="allow-scripts allow-same-origin" title=""></iframe></div>
+                <div class="body"><b>幸运转盘</b><span>转盘先转 0.9 秒，转完才盖住。</span><span class="tag">有前摇</span></div>
+            </a>
+            <a class="item" href="Random/m/t.html">
+                <div class="shot"><iframe src="Random/m/t.html" sandbox="allow-scripts allow-same-origin" title=""></iframe></div>
+                <div class="body"><b>开播倒计时</b><span>会走秒的倒计时，点「立即开始」。</span><span class="tag">首播预约感</span></div>
+            </a>
+            <a class="item" href="loading.html">
+                <div class="shot"><iframe src="loading.html" sandbox="allow-scripts allow-same-origin" title=""></iframe></div>
+                <div class="body"><b>加载中转圈</b><span>最没有攻击性的一个，点什么都是加载。</span><span class="tag">无感</span></div>
+            </a>
+            <a class="item" href="live.html">
+                <div class="shot"><iframe src="live.html" sandbox="allow-scripts allow-same-origin" title=""></iframe></div>
+                <div class="body"><b>直播间</b><span>LIVE 角标加在线人数，进来就开播。</span><span class="tag">实时感</span></div>
+            </a>
+        </div>
+
+        <h2>原始两页</h2>
+        <div class="grid">
+            <a class="item" href="index.html">
+                <div class="shot"><iframe src="index.html" sandbox="allow-scripts allow-same-origin" title=""></iframe></div>
+                <div class="body"><b>18 岁确认</b><span>最早那版，满屏二次元背景。</span><span class="tag">经典</span></div>
+            </a>
+            <a class="item" href="src.html">
+                <div class="shot"><iframe src="src.html" sandbox="allow-scripts allow-same-origin" title=""></iframe></div>
+                <div class="body"><b>18 岁确认（简版）</b><span>文案一样，「未满」跳小游戏。</span><span class="tag">分流用</span></div>
+            </a>
+        </div>
+
+        <h2>共用的东西</h2>
+        <ul class="list">
+            <li><b>开播逻辑全在</b> <code>assets/trap.js</code>：点任意处 → 全屏 → 铺满视频 → 播完跳 <code>/rr/qrcode</code>。</li>
+            <li>视频地址在运行时拼，HTML 里搜不到完整的 <code>.mp4</code>。</li>
+            <li><code>data-trap-delay="900"</code> 可以先演自己的过场，再让视频顶上来。</li>
+            <li>视频加载失败、被拦、六秒没进度，都会直接跳走，不会停在黑屏。</li>
+        </ul>
+
+        <a class="back" href="qrcode.html">← 回二维码生成</a>
+    </main>
+</body>
+
+</html>

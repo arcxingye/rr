@@ -1,0 +1,2 @@
+// 由 gen_tokens.py 生成，配合目录里各自的 index.html 使用
+window.RR_TOKENS = ["anb3z", "eftrw", "424ua", "cneuw", "dnecx", "ewux2", "wqz39", "3jk5c", "nrvm4", "gbt6h", "4vb8e", "j7bxa", "2xi3c", "4jrdr", "d4pd2", "545ak", "85z85", "immwm", "s5g65", "d67j8", "yjc5v", "544fc", "pq7yc", "72qq2", "wvhim", "9g9zf", "v7aim", "26u96", "jtcwb", "xqz7y", "tuw9u", "bccq7", "p8zp5", "afnuj", "kz5uq", "rnjdy", "fq276", "zc2h3", "nias3", "fzik2"];

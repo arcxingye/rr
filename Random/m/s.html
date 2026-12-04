@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>幸运大转盘</title>
+    <style type="text/css">
+        html,
+        body {
+            margin: 0;
+            height: 100%;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 30%, #3b1a4a, #170b21 70%);
+            color: #fff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        .wrap {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 26px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 19px;
+            letter-spacing: .04em;
+        }
+
+        h1 small {
+            display: block;
+            margin-top: 8px;
+            font-size: 12px;
+            font-weight: 400;
+            letter-spacing: 0;
+            color: #b39cc4;
+        }
+
+        .wheel {
+            position: relative;
+            width: min(66vw, 264px);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            transition: transform 1.15s cubic-bezier(.18, .72, .2, 1);
+            background: conic-gradient(#ff5f6d 0 45deg, #ffc371 45deg 90deg, #4facfe 90deg 135deg,
+                    #43e97b 135deg 180deg, #fa709a 180deg 225deg, #fee140 225deg 270deg,
+                    #8f6bff 270deg 315deg, #ff9a9e 315deg 360deg);
+            box-shadow: 0 0 0 8px rgba(255, 255, 255, .1), 0 18px 50px rgba(0, 0, 0, .45);
+        }
+
+        .wheel::after {
+            content: "";
+            position: absolute;
+            inset: 26%;
+            border-radius: 50%;
+            background: #1d0f2a;
+            box-shadow: inset 0 0 24px rgba(0, 0, 0, .7);
+        }
+
+        .needle {
+            position: absolute;
+            left: 50%;
+            top: -14px;
+            width: 0;
+            height: 0;
+            margin-left: -11px;
+            border-style: solid;
+            border-width: 22px 11px 0;
+            border-color: #fff transparent transparent;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .5));
+            z-index: 2;
+        }
+
+        .spin {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 84px;
+            height: 84px;
+            border: 0;
+            border-radius: 50%;
+            background: #fff;
+            color: #2a1238;
+            font-size: 15px;
+            font-weight: 800;
+            font-family: inherit;
+            cursor: pointer;
+            z-index: 3;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, .35);
+        }
+
+        .spin:active {
+            transform: translate(-50%, -50%) scale(.95);
+        }
+
+        p {
+            margin: 0;
+            font-size: 12px;
+            color: #967fa8;
+        }
+
+        video.scare {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: #000;
+            z-index: 9;
+        }
+
+        video.scare::-webkit-media-controls-enclosure {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body data-trap="wheel" data-trap-delay="900">
+    <div class="wrap" data-hide>
+        <h1>幸运大转盘<small>100% 有奖 · 每天一次</small></h1>
+        <div class="wheel" id="wheel">
+            <span class="needle"></span>
+            <button class="spin" id="spin">抽一次</button>
+        </div>
+        <p>点按钮开始</p>
+    </div>
+
+    <script src="../../assets/trap.js"></script>
+    <script type="text/javascript">
+        var turned = 0;
+        var wheel = document.getElementById("wheel");
+
+        // 先转起来，转够了脚本再盖上视频（data-trap-delay 控制时长）
+        document.addEventListener("trap:start", function () {
+            turned += 360 * 4 + Math.floor(Math.random() * 360);
+            wheel.style.transform = "rotate(" + turned + "deg)";
+        });
+    </script>
+</body>
+
+</html>

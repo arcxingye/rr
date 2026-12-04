@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>距离开场还有</title>
+    <style type="text/css">
+        html,
+        body {
+            margin: 0;
+            height: 100%;
+            overflow: hidden;
+            background: #05060a;
+            color: #eef0f4;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        .stage {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+        }
+
+        .beam {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(600px 320px at 50% 0%, rgba(120, 160, 255, .22), transparent 70%),
+                radial-gradient(500px 260px at 50% 100%, rgba(255, 120, 190, .14), transparent 70%);
+            pointer-events: none;
+        }
+
+        .label {
+            font-size: 12px;
+            letter-spacing: .32em;
+            color: #7d8494;
+            text-transform: uppercase;
+        }
+
+        .clock {
+            display: flex;
+            gap: 10px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .unit {
+            width: 74px;
+            padding: 12px 0 10px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(255, 255, 255, .09);
+            text-align: center;
+        }
+
+        .unit b {
+            display: block;
+            font-size: 30px;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .unit span {
+            display: block;
+            margin-top: 7px;
+            font-size: 10.5px;
+            letter-spacing: .14em;
+            color: #767d8c;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 500;
+            letter-spacing: .06em;
+        }
+
+        .sub {
+            margin: 0;
+            font-size: 12px;
+            color: #6c7280;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        .go {
+            margin-top: 4px;
+            height: 42px;
+            padding: 0 26px;
+            border: 1px solid rgba(255, 255, 255, .18);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .06);
+            color: #dfe3ea;
+            font-size: 13px;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        video.scare {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: #000;
+            z-index: 9;
+        }
+
+        video.scare::-webkit-media-controls-enclosure {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body data-trap="premiere">
+    <div class="beam" data-hide></div>
+    <div class="stage" data-hide>
+        <span class="label">premiere</span>
+        <h1>开播倒计时</h1>
+        <div class="clock" id="clock">
+            <div class="unit"><b id="h">00</b><span>HRS</span></div>
+            <div class="unit"><b id="m">00</b><span>MIN</span></div>
+            <div class="unit"><b id="s">00</b><span>SEC</span></div>
+        </div>
+        <p class="sub">到点自动开始，共 3 分 32 秒</p>
+        <button class="go" id="go">立即开始</button>
+    </div>
+
+    <script src="../../assets/trap.js"></script>
+    <script type="text/javascript">
+        function pad(n) {
+            return (n < 10 ? "0" : "") + n;
+        }
+
+        // 倒计时只是造气氛，到 0 不会自动播
+        (function () {
+            var left = 2 * 3600 + 41 * 60 + 15;
+            var h = document.getElementById("h");
+            var m = document.getElementById("m");
+            var s = document.getElementById("s");
+            var t = setInterval(function () {
+                if (left <= 0) return clearInterval(t);
+                left--;
+                h.textContent = pad(Math.floor(left / 3600));
+                m.textContent = pad(Math.floor(left % 3600 / 60));
+                s.textContent = pad(left % 60);
+            }, 1000);
+            h.textContent = "02";
+            m.textContent = "41";
+            s.textContent = "15";
+        })();
+    </script>
+</body>
+
+</html>

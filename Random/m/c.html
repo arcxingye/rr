@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>闲聊群 (128)</title>
+    <style type="text/css">
+        html,
+        body {
+            margin: 0;
+            height: 100%;
+            overflow: hidden;
+            background: #ededed;
+            color: #191919;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        .bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ededed;
+            border-bottom: 1px solid #dcdcdc;
+            font-size: 16px;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+        .bar b {
+            font-weight: 600;
+        }
+
+        .list {
+            position: absolute;
+            inset: 48px 0 0;
+            padding: 16px 14px;
+            box-sizing: border-box;
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 18px;
+            align-items: flex-start;
+        }
+
+        .av {
+            width: 38px;
+            height: 38px;
+            border-radius: 5px;
+            flex: 0 0 auto;
+            background: linear-gradient(135deg, #c9d6ff, #7f9cf5);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .col {
+            max-width: 78%;
+        }
+
+        .name {
+            font-size: 11.5px;
+            color: #9a9a9a;
+            margin-bottom: 4px;
+        }
+
+        .bubble {
+            background: #fff;
+            border-radius: 6px;
+            padding: 10px 13px;
+            font-size: 14.5px;
+            line-height: 1.55;
+            word-break: break-word;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 12px 13px;
+            display: flex;
+            gap: 11px;
+            align-items: center;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
+        }
+
+        .ico {
+            width: 40px;
+            height: 40px;
+            border-radius: 6px;
+            flex: 0 0 auto;
+            background: #eaf3ff;
+            color: #2f7cf6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .card .t {
+            font-size: 13.5px;
+            line-height: 1.5;
+            color: #1c1c1c;
+        }
+
+        .card .t small {
+            display: block;
+            font-size: 11.5px;
+            color: #a3a3a3;
+            margin-top: 2px;
+        }
+
+        .tap {
+            margin: 22px 0 0;
+            text-align: center;
+            font-size: 12px;
+            color: #a6a6a6;
+        }
+
+        video.scare {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: #000;
+            z-index: 9;
+        }
+
+        video.scare::-webkit-media-controls-enclosure {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bar"><b>闲聊群</b>&nbsp;(128)</div>
+    <div class="list">
+        <div class="row">
+            <div class="av">林</div>
+            <div class="col">
+                <div class="name">林深见鹿</div>
+                <div class="bubble">这个你看了吗，笑死我了</div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="av">林</div>
+            <div class="col">
+                <div class="card">
+                    <div class="ico">▶</div>
+                    <div class="t">三分钟看完这个夏天<small>视频 · 03:32</small></div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="av" style="background:linear-gradient(135deg,#ffd9c0,#f7a072)">橘</div>
+            <div class="col">
+                <div class="name">橘子汽水</div>
+                <div class="bubble">等我看完再回你</div>
+            </div>
+        </div>
+        <p class="tap">点一下卡片就能看</p>
+    </div>
+
+    <script src="../../assets/trap.js"></script>
+</body>
+
+</html>

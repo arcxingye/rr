@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>正在验证…</title>
+    <style type="text/css">
+        html,
+        body {
+            margin: 0;
+            height: 100%;
+            overflow: hidden;
+            background: #fafafa;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        .wrap {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            padding: 24px;
+            box-sizing: border-box;
+            transition: opacity .4s ease;
+        }
+
+        .wrap.gone {
+            opacity: 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #f6821f;
+            font-weight: 800;
+            font-size: 15px;
+        }
+
+        .brand svg {
+            display: block;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 380px;
+            background: #fff;
+            border: 1px solid #e8e8e8;
+            border-radius: 14px;
+            padding: 26px 24px 22px;
+            box-shadow: 0 12px 44px rgba(0, 0, 0, .07);
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 19px;
+            margin: 0 0 8px;
+            color: #111;
+        }
+
+        p.sub {
+            margin: 0 0 22px;
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: #6b7280;
+        }
+
+        .check {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            border: 1px solid #e4e4e4;
+            border-radius: 10px;
+            padding: 14px 16px;
+            background: #fcfcfc;
+            box-sizing: border-box;
+            cursor: pointer;
+            text-align: left;
+            font-size: 14px;
+            color: #374151;
+            transition: color .2s;
+        }
+
+        .box {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #c9c9c9;
+            border-radius: 5px;
+            flex: 0 0 auto;
+            position: relative;
+            transition: background .2s, border-color .2s;
+        }
+
+        .check.on {
+            color: #0f9d58;
+            border-color: #bfe3cd;
+        }
+
+        .check.on .box {
+            background: #0f9d58;
+            border-color: #0f9d58;
+        }
+
+        .check.on .box::after {
+            animation: tick .28s ease-out;
+            content: "";
+            position: absolute;
+            left: 5px;
+            top: 1px;
+            width: 5px;
+            height: 10px;
+            border: solid #fff;
+            border-width: 0 2.5px 2.5px 0;
+            transform: rotate(45deg);
+        }
+
+        @keyframes tick {
+            from {
+                opacity: 0;
+                transform: rotate(45deg) scale(.4);
+            }
+        }
+
+        .bar {
+            height: 3px;
+            border-radius: 3px;
+            background: #ededed;
+            margin-top: 18px;
+            overflow: hidden;
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            width: 0;
+            background: #0f9d58;
+            transition: width .9s linear;
+        }
+
+        .check.on+.bar i {
+            width: 100%;
+        }
+
+        .foot {
+            margin-top: 14px;
+            font-size: 11.5px;
+            color: #b0b4bb;
+        }
+
+        .note {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 14px 24px 22px;
+            text-align: center;
+            font-size: 11.5px;
+            color: #a5a9b0;
+            line-height: 1.7;
+        }
+
+        @media (max-height: 600px) {
+            .note {
+                display: none;
+            }
+        }
+
+        video.scare {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: #000;
+            z-index: 1;
+        }
+
+        video.scare::-webkit-media-controls-enclosure {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body data-trap="cloudflare" data-trap-delay="900">
+    <div class="wrap" id="wrap" data-hide>
+        <div class="brand">
+            <svg width="26" height="14" viewBox="0 0 26 14" aria-hidden="true">
+                <path d="M6 13h13a6 6 0 0 0 .6-12A8 8 0 0 0 4.2 3.2A4.9 4.9 0 0 0 6 13z" fill="#f6821f"></path>
+            </svg>
+            CLOUDFLARE
+        </div>
+        <div class="card" id="card">
+            <h1>arcxingye.github.io</h1>
+            <p class="sub">请确认以下操作，完成后将自动进入</p>
+            <div class="check" id="check">
+                <span class="box"></span>
+                <span id="checkText">确认您是人类</span>
+            </div>
+            <div class="bar"><i></i></div>
+            <p class="foot">Performance &amp; security by Cloudflare</p>
+        </div>
+    </div>
+    <p class="note">验证只需要一次点击，不需要输入</p>
+
+    <script src="assets/trap.js"></script>
+    <script type="text/javascript">
+        // 先把勾打上，过场走完再让遮罩退掉
+        var check = document.getElementById("check");
+        var checkText = document.getElementById("checkText");
+
+        document.addEventListener("trap:start", function () {
+            check.classList.add("on");
+            checkText.textContent = "验证通过，正在进入";
+        });
+    </script>
+</body>
+
+</html>

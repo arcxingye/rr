@@ -331,7 +331,7 @@
     <main>
         <header>
             <h1>二维码</h1>
-            <p class="sub">随机路径 + 随机背景，生成即用</p>
+            <p class="sub">随机落地页 + 随机背景，生成即用</p>
         </header>
 
         <section class="card">
@@ -342,11 +342,12 @@
                 <button id="reroll" class="btn ghost" type="button" title="换一条链接">换</button>
             </div>
             <div class="modes">
-                <label><input type="radio" name="mode" value="random" checked> 随机路径</label>
+                <label><input type="radio" name="mode" value="token" checked> 随机落地页</label>
+                <label><input type="radio" name="mode" value="raw"> 裸随机路径</label>
                 <label><input type="radio" name="mode" value="pool"> 固定池</label>
                 <label><input type="radio" name="mode" value="custom"> 自定义</label>
             </div>
-            <p class="hint" id="modeHint">随机路径走 404 兜底，最不容易被审核认出来。</p>
+            <p class="hint" id="modeHint">落地页是现成的静态目录，打不开时才落到 404。</p>
         </section>
 
         <section class="card">
@@ -414,11 +415,13 @@
 
         <nav class="foot">
             <a href="./">起始页</a>
+            <a href="pages.html">全部页面</a>
             <a href="./README.md">说明</a>
         </nav>
     </main>
 
     <script src="assets/qrcode.js"></script>
+    <script src="assets/tokens.js"></script>
     <script>
         (function () {
             var ORIGIN = "https://arcxingye.github.io/rr/";
@@ -445,7 +448,7 @@
             var boostVal = document.getElementById("boostVal");
             var refreshEl = document.getElementById("refresh");
 
-            var mode = "random";
+            var mode = "token";
             var bg = "acg";
             var acgImg = null;
             var uploaded = null;
@@ -471,7 +474,12 @@
             }
 
             function makeURL() {
-                if (mode === "random") return ORIGIN + salt(7);
+                if (mode === "token") {
+                    var pool = window.RR_TOKENS || [];
+                    if (pool.length) return ORIGIN + pool[Math.floor(Math.random() * pool.length)] + "/";
+                    return ORIGIN + salt(7);
+                }
+                if (mode === "raw") return ORIGIN + salt(7);
                 if (mode === "pool") {
                     var letter = "abc"[Math.floor(Math.random() * 3)];
                     var n = 1 + Math.floor(Math.random() * 50);
@@ -859,7 +867,7 @@
             }
 
             document.getElementById("reroll").addEventListener("click", function () {
-                if (mode === "custom") mode = "random", syncModes();
+                if (mode === "custom") mode = "token", syncModes();
                 urlInput.value = makeURL();
                 render();
             });
@@ -1028,7 +1036,8 @@
                 document.querySelectorAll('input[name="mode"]').forEach(function (r) {
                     r.checked = r.value === mode;
                 });
-                if (mode === "random") modeHint.textContent = "随机路径走 404 兜底，最不容易被审核认出来。";
+                if (mode === "token") modeHint.textContent = "落地页是现成的静态目录，打不开时才落到 404。";
+                else if (mode === "raw") modeHint.textContent = "不存在的路径，靠 404 页兜底，目录彻底没规律。";
                 else if (mode === "pool") modeHint.textContent = "指向仓库里现成的 150 个外壳页，不经过 404。";
                 else modeHint.textContent = "自己填，可以填别的域名的链接。";
             }

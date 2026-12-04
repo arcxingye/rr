@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>【MAD】三分钟看完这个夏天</title>
+    <style type="text/css">
+        html,
+        body {
+            margin: 0;
+            height: 100%;
+            overflow: hidden;
+            background: #0d0d0f;
+            color: #e8e8ec;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        .stage {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: opacity .4s ease;
+        }
+
+        .stage.gone {
+            opacity: 0;
+        }
+
+        .frame {
+            position: relative;
+            width: 100%;
+            flex: 0 1 auto;
+            aspect-ratio: 16 / 9;
+            max-height: 72vh;
+            background: linear-gradient(150deg, #23242b, #14151a 60%, #1d1b24);
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+        }
+
+        .frame::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0, 0, 0, .12), rgba(0, 0, 0, .5) 72%, rgba(0, 0, 0, .82));
+        }
+
+        .badge {
+            position: absolute;
+            left: 16px;
+            top: 14px;
+            z-index: 2;
+            height: 24px;
+            padding: 0 10px;
+            display: inline-flex;
+            align-items: center;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, .45);
+            backdrop-filter: blur(6px);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .04em;
+            color: #fff;
+        }
+
+        .play {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            z-index: 2;
+            width: 74px;
+            height: 74px;
+            margin: -37px 0 0 -37px;
+            border: 0;
+            padding: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .92);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, .45);
+            transition: transform .16s ease;
+        }
+
+        .play::before {
+            content: "";
+            margin-left: 5px;
+            border-style: solid;
+            border-width: 13px 0 13px 21px;
+            border-color: transparent transparent transparent #16171c;
+        }
+
+        .stage:active .play {
+            transform: scale(.94);
+        }
+
+        .time {
+            position: absolute;
+            right: 14px;
+            bottom: 12px;
+            z-index: 2;
+            font-size: 12px;
+            font-variant-numeric: tabular-nums;
+            padding: 2px 7px;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, .5);
+            color: #fff;
+        }
+
+        .info {
+            padding: 14px 18px 0;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-size: 16px;
+            line-height: 1.45;
+            font-weight: 600;
+            color: #f2f2f5;
+        }
+
+        .meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #8b8b96;
+        }
+
+        .meta b {
+            color: #c9c9d4;
+            font-weight: 600;
+        }
+
+        .dot {
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: #55555f;
+        }
+
+        .hint {
+            margin-top: 12px;
+            font-size: 12px;
+            color: #6f6f7a;
+        }
+
+        video.scare {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: #000;
+            z-index: 1;
+        }
+
+        video.scare::-webkit-media-controls-enclosure {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body data-trap="player">
+    <div class="stage" id="stage" data-hide>
+        <div class="frame" id="frame">
+            <span class="badge">自制</span>
+            <button class="play" id="play" aria-label="播放"></button>
+            <span class="time">03:32</span>
+        </div>
+        <div class="info">
+            <h1>【MAD】三分钟看完这个夏天</h1>
+            <div class="meta">
+                <b>夜空清兰</b>
+                <span class="dot"></span>
+                <span>12.4万播放</span>
+                <span class="dot"></span>
+                <span>386 弹幕</span>
+            </div>
+            <p class="hint">点封面开始播放</p>
+        </div>
+    </div>
+
+    <script src="assets/trap.js"></script>
+    <script type="text/javascript">
+        // 先让封面淡出，再让视频顶上来
+        var stage = document.getElementById("stage");
+        document.addEventListener("trap:start", function () {
+            stage.classList.add("gone");
+        });
+
+        var frame = document.getElementById("frame");
+        frame.style.backgroundImage = "url(https://www.loliapi.com/acg/)";
+    </script>
+</body>
+
+</html>
