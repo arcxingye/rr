@@ -1,24 +1,16 @@
 {
-  "cleanUrls": true,
   "rewrites": [
     { "source": "/src", "destination": "/src/index.html" },
-    { "source": "/src/", "destination": "/src/index.html" },
     { "source": "/qrcode", "destination": "/qrcode/index.html" },
-    { "source": "/qrcode/", "destination": "/qrcode/index.html" },
     { "source": "/verify", "destination": "/verify/index.html" },
-    { "source": "/verify/", "destination": "/verify/index.html" },
     { "source": "/player", "destination": "/player/index.html" },
-    { "source": "/player/", "destination": "/player/index.html" },
     { "source": "/doc", "destination": "/doc/index.html" },
-    { "source": "/doc/", "destination": "/doc/index.html" },
     { "source": "/album", "destination": "/album/index.html" },
-    { "source": "/album/", "destination": "/album/index.html" },
     { "source": "/loading", "destination": "/loading/index.html" },
-    { "source": "/loading/", "destination": "/loading/index.html" },
     { "source": "/live", "destination": "/live/index.html" },
-    { "source": "/live/", "destination": "/live/index.html" },
     { "source": "/Random/m/c", "destination": "/Random/m/c/index.html" },
     { "source": "/Random/m/s", "destination": "/Random/m/s/index.html" },
-    { "source": "/Random/m/t", "destination": "/Random/m/t/index.html" }
+    { "source": "/Random/m/t", "destination": "/Random/m/t/index.html" },
+    { "source": "/Random/:name", "destination": "/Random/:name.html" }
   ]
 }
