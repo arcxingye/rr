@@ -510,7 +510,12 @@
     <script src="../assets/tokens.js"></script>
     <script>
         (function () {
-            var ORIGIN = "https://arcxingye.github.io/rr/";
+            // 站点根：GitHub Pages 是 /rr/，镜像站是 /，由当前地址推出来
+            var ORIGIN = (function () {
+                var p = location.pathname;
+                var i = p.indexOf("/qrcode/");
+                return location.origin + (i >= 0 ? p.slice(0, i + 1) : "/");
+            })();
             var CHARS = "abcdefghijkmnpqrstuvwxyz23456789";
             var SIZE = 1024;
             var QUIET = 3;
