@@ -123,6 +123,27 @@
             gap: 8px;
         }
 
+        .samples {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .samples a {
+            display: block;
+            border-radius: 8px;
+            overflow: hidden;
+            line-height: 0;
+        }
+
+        .samples img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+        }
+
         .btn {
             display: inline-flex;
             align-items: center;
@@ -373,6 +394,23 @@
         </div>
 
         <p class="hint center">微信里长按图片可以直接保存</p>
+
+        <section class="card">
+            <span class="label">示例</span>
+            <div class="samples">
+                <a href="Image/1.jpg" target="_blank" rel="noopener"><img src="Image/1.jpg" alt="示例二维码 1" loading="lazy"></a>
+                <a href="Image/2.jpg" target="_blank" rel="noopener"><img src="Image/2.jpg" alt="示例二维码 2" loading="lazy"></a>
+                <a href="Image/3.jpg" target="_blank" rel="noopener"><img src="Image/3.jpg" alt="示例二维码 3" loading="lazy"></a>
+                <a href="Image/4.jpg" target="_blank" rel="noopener"><img src="Image/4.jpg" alt="示例二维码 4" loading="lazy"></a>
+                <a href="Image/5.jpg" target="_blank" rel="noopener"><img src="Image/5.jpg" alt="示例二维码 5" loading="lazy"></a>
+                <a href="Image/6.jpg" target="_blank" rel="noopener"><img src="Image/6.jpg" alt="示例二维码 6" loading="lazy"></a>
+                <a href="Image/7.jpg" target="_blank" rel="noopener"><img src="Image/7.jpg" alt="示例二维码 7" loading="lazy"></a>
+                <a href="Image/8.jpg" target="_blank" rel="noopener"><img src="Image/8.jpg" alt="示例二维码 8" loading="lazy"></a>
+                <a href="Image/9.jpg" target="_blank" rel="noopener"><img src="Image/9.jpg" alt="示例二维码 9" loading="lazy"></a>
+                <a href="Image/10.jpg" target="_blank" rel="noopener"><img src="Image/10.jpg" alt="示例二维码 10" loading="lazy"></a>
+            </div>
+            <p class="hint">往期成品，都能扫；点开看大图。</p>
+        </section>
 
         <nav class="foot">
             <a href="./">起始页</a>
