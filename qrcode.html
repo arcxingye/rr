@@ -351,10 +351,14 @@
             <div class="swatch-row" id="swatchRow"></div>
             <p class="hint" id="colorHint">跟随图片会自动取背景的主色调。</p>
             <label class="veil">
-                <span>遮蔽强度 <b id="veilVal">50%</b></span>
-                <input id="veil" type="range" min="0" max="88" value="50" step="1">
+                <span>遮蔽强度 <b id="veilVal">30%</b></span>
+                <input id="veil" type="range" min="0" max="88" value="30" step="1">
             </label>
-            <p class="hint">往右遮得更多、更好扫；往左底图更清楚。太暗的图会自动多补一层白。</p>
+            <label class="veil">
+                <span>暗部补白 <b id="boostVal">100%</b></span>
+                <input id="boost" type="range" min="0" max="100" value="100" step="1">
+            </label>
+            <p class="hint">往右更保险，往左更清楚。都拉到 0 就是原图直接盖码，实测多数底图会扫不出来。</p>
         </section>
 
         <figure class="preview">
@@ -399,6 +403,8 @@
             var swatchRow = document.getElementById("swatchRow");
             var veilEl = document.getElementById("veil");
             var veilVal = document.getElementById("veilVal");
+            var boostEl = document.getElementById("boost");
+            var boostVal = document.getElementById("boostVal");
             var refreshEl = document.getElementById("refresh");
 
             var mode = "random";
@@ -409,7 +415,9 @@
             var seq = 0;
             var colorMode = "auto";
             var fixedColor = DARK_DEFAULT.slice();
-            var veil = 0.5;
+            var veil = 0.3;
+            // 暗部补白强度：0 = 完全不补，1 = 按 VEIL_TARGET 补到能扫
+            var boost = 1;
             // 背景压掉高频细节：格间露出的那一半背景若带纹理，
             // 会跟点的边缘一起被二值化成噪点，扫描器就分不出格。
             var BG_FILTER = "saturate(0.85) brightness(1.06) blur(4px)";
@@ -446,12 +454,26 @@
                 return "rgb(" + c[0] + "," + c[1] + "," + c[2] + ")";
             }
 
-            function loadImage(src, cors) {
+            function loadImage(src, cors, timeoutMs) {
                 return new Promise(function (resolve, reject) {
                     var im = new Image();
+                    var done = false;
+                    var timer = setTimeout(function () {
+                        finish(new Error("图片加载超时"));
+                    }, timeoutMs || 10000);
+
+                    function finish(err) {
+                        if (done) return;
+                        done = true;
+                        clearTimeout(timer);
+                        im.onload = im.onerror = null;
+                        if (err) reject(err);
+                        else resolve(im);
+                    }
+
                     if (cors) im.crossOrigin = "anonymous";
-                    im.onload = function () { resolve(im); };
-                    im.onerror = function () { reject(new Error("图片加载失败")); };
+                    im.onload = function () { finish(); };
+                    im.onerror = function () { finish(new Error("图片加载失败")); };
                     im.src = src;
                 });
             }
@@ -626,6 +648,8 @@
             // 按格采样背景亮度，逐格生成白度蒙版：
             // 只为保住局部对比，亮格几乎不洗，暗格才补满
             function paintVeil(ctx, im, total) {
+                // 两个滑块都归零：不碰底图，直接盖点
+                if (veil <= 0 && boost <= 0) return true;
                 // 取样要远高于格数，否则一格内的细节被抹平
                 var ss = 4;
                 var hi = total * ss;
@@ -659,7 +683,7 @@
                             }
                         }
                         var l = sum / (ss * ss);
-                        var k = (VEIL_TARGET - l) / (VEIL_TARGET - 55);
+                        var k = boost * (VEIL_TARGET - l) / (VEIL_TARGET - 55);
                         var p = (r * total + c) * 4;
                         out.data[p] = out.data[p + 1] = out.data[p + 2] = 255;
                         out.data[p + 3] = Math.round(Math.max(veil, Math.min(1, k)) * 255);
@@ -689,15 +713,20 @@
                 var ctx = canvas.getContext("2d");
 
                 if (im) {
-                    // 背景弱化：降饱和、提亮、轻模糊，让点阵压得住
-                    ctx.filter = BG_FILTER;
-                    drawCover(ctx, im, SIZE, SIZE);
-                    ctx.filter = "none";
+                    if (veil <= 0 && boost <= 0) {
+                        // 两个滑块都归零就不动底图，原图直接盖点
+                        drawCover(ctx, im, SIZE, SIZE);
+                    } else {
+                        // 背景弱化：降饱和、提亮、轻模糊，让点阵压得住
+                        ctx.filter = BG_FILTER;
+                        drawCover(ctx, im, SIZE, SIZE);
+                        ctx.filter = "none";
 
-                    // 逐格补白：亮处留白少，暗处补到 VEIL_TARGET，滑块只兜底最少补多少
-                    if (!paintVeil(ctx, im, total)) {
-                        ctx.fillStyle = "rgba(255,255,255," + veil + ")";
-                        ctx.fillRect(0, 0, SIZE, SIZE);
+                        // 逐格补白：亮处留白少，暗处补到 VEIL_TARGET，滑块只兜底最少补多少
+                        if (!paintVeil(ctx, im, total)) {
+                            ctx.fillStyle = "rgba(255,255,255," + veil + ")";
+                            ctx.fillRect(0, 0, SIZE, SIZE);
+                        }
                     }
                 } else {
                     ctx.fillStyle = "#fff";
@@ -728,12 +757,21 @@
                 if (bg === "solid") return null;
                 if (bg === "upload") return uploaded;
                 if (acgImg) return acgImg;
-                var im = await loadImage(
-                    "https://www.loliapi.com/acg/?t=" + Date.now(),
-                    true
-                );
-                acgImg = im;
-                return im;
+                // 图源偶尔会超时或掉 CORS，换一张重试，别直接退纯色
+                var lastErr;
+                for (var i = 0; i < 2; i++) {
+                    try {
+                        acgImg = await loadImage(
+                            "https://www.loliapi.com/acg/?t=" + Date.now() + "-" + i,
+                            true,
+                            6000
+                        );
+                        return acgImg;
+                    } catch (e) {
+                        lastErr = e;
+                    }
+                }
+                throw lastErr;
             }
 
             async function render() {
@@ -925,16 +963,27 @@
                 render();
             });
 
-            var veilRaf = 0;
+            var redrawRaf = 0;
+
+            function requestRender() {
+                // 拖动时每帧最多重画一次，别把 1024² 的 canvas 排成一长队
+                if (redrawRaf) return;
+                redrawRaf = requestAnimationFrame(function () {
+                    redrawRaf = 0;
+                    render();
+                });
+            }
+
             veilEl.addEventListener("input", function () {
                 veil = Number(veilEl.value) / 100;
                 veilVal.textContent = veilEl.value + "%";
-                // 拖动时每帧最多重画一次，别把 1024² 的 canvas 排成一长队
-                if (veilRaf) return;
-                veilRaf = requestAnimationFrame(function () {
-                    veilRaf = 0;
-                    render();
-                });
+                requestRender();
+            });
+
+            boostEl.addEventListener("input", function () {
+                boost = Number(boostEl.value) / 100;
+                boostVal.textContent = boostEl.value + "%";
+                requestRender();
             });
 
             function syncModes() {
