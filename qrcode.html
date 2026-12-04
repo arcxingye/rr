@@ -158,7 +158,8 @@
             color: #fff;
         }
 
-        .btn:disabled {
+        .btn:disabled,
+        .btn[aria-disabled="true"] {
             opacity: .45;
             pointer-events: none;
         }
@@ -351,7 +352,7 @@
             <p class="hint" id="colorHint">跟随图片会自动取背景的主色调。</p>
             <label class="veil">
                 <span>遮蔽强度 <b id="veilVal">70%</b></span>
-                <input id="veil" type="range" min="0" max="88" value="70" step="3">
+                <input id="veil" type="range" min="0" max="88" value="70" step="1">
             </label>
             <p class="hint">往右遮得更多、更好扫；往左底图更清楚。太暗的图会自动多补一层白。</p>
         </section>
@@ -362,7 +363,7 @@
         </figure>
 
         <div class="actions">
-            <a id="save" class="btn primary" download>保存图片</a>
+            <a id="save" class="btn primary" download aria-disabled="true">保存图片</a>
             <button id="copy" class="btn ghost" type="button">复制链接</button>
             <button id="refresh" class="btn ghost" type="button">换背景</button>
         </div>
@@ -398,6 +399,7 @@
             var swatchRow = document.getElementById("swatchRow");
             var veilEl = document.getElementById("veil");
             var veilVal = document.getElementById("veilVal");
+            var refreshEl = document.getElementById("refresh");
 
             var mode = "random";
             var bg = "acg";
@@ -582,19 +584,18 @@
             function renderSwatches(palette) {
                 swatchRow.textContent = "";
                 if (!palette || !palette.length) return;
-                palette.forEach(function (c, idx) {
+                palette.forEach(function (c) {
                     var b = document.createElement("button");
                     b.type = "button";
                     b.style.background = "rgb(" + c.join(",") + ")";
                     b.title = rgbToHex(c);
-                    if (idx === 0) b.className = "on";
+                    b.dataset.rgb = c.join(",");
+                    b.setAttribute("aria-pressed", "false");
                     b.addEventListener("click", function () {
                         colorMode = "fixed";
                         fixedColor = c;
                         DARK = c;
                         syncColor();
-                        renderSwatches(palette);
-                        swatchRow.children[idx].classList.add("on");
                         render();
                     });
                     swatchRow.appendChild(b);
@@ -737,7 +738,8 @@
 
             async function render() {
                 var text = normalize(urlInput.value);
-                urlInput.value = text;
+                // 正在输入时不要回写规范化后的链接，否则光标会跳、字被改
+                if (document.activeElement !== urlInput) urlInput.value = text;
                 var mine = ++seq;
                 if (busy) return;
                 busy = true;
@@ -775,6 +777,7 @@
                 var slug = text.replace(ORIGIN, "").replace(/^rr\//, "").replace(/[^\w\-]+/g, "-").replace(/^-+|-+$/g, "");
                 saveEl.href = dataURL;
                 saveEl.download = "rr-" + (slug.slice(0, 32) || "qrcode") + ".png";
+                saveEl.setAttribute("aria-disabled", "false");
                 setStatus(text);
                 busy = false;
             }
@@ -802,45 +805,69 @@
                 setTimeout(function () { copyEl.textContent = "复制链接"; }, 1400);
             });
 
+            function syncBg() {
+                document.querySelectorAll(".seg .btn").forEach(function (b) {
+                    b.classList.toggle("on", b.dataset.bg === bg);
+                    b.setAttribute("aria-pressed", b.dataset.bg === bg ? "true" : "false");
+                });
+                // 纯色和上传模式下没有「换背景」这回事，别留个点了没反应的按钮
+                refreshEl.disabled = bg !== "acg";
+            }
+
+            function setBg(next) {
+                bg = next;
+                syncBg();
+                if (bg === "upload") {
+                    setBgHint(uploaded ? "用上传的图片做背景。" : "选一张图片，会压进二维码里。");
+                } else if (bg === "solid") {
+                    setBgHint("白底纯色。");
+                } else {
+                    setBgHint("图源 loliapi，每次刷新都是新的。");
+                }
+                render();
+            }
+
             document.querySelectorAll(".seg .btn").forEach(function (btn) {
                 btn.addEventListener("click", function () {
-                    bg = btn.dataset.bg;
-                    document.querySelectorAll(".seg .btn").forEach(function (b) {
-                        b.classList.toggle("on", b === btn);
-                    });
-                    if (bg === "upload") {
-                        setBgHint(uploaded ? "用上传的图片做背景。" : "选一张图片，会压进二维码里。");
-                        if (!uploaded) return fileEl.click();
-                    } else if (bg === "solid") {
-                        setBgHint("白底纯色。");
-                    } else {
-                        setBgHint("图源 loliapi，每次刷新都是新的。");
+                    var next = btn.dataset.bg;
+                    // 还没图时先不切模式：取消选图就维持原来的背景
+                    if (next === "upload" && (!uploaded || bg === "upload")) {
+                        fileEl.click();
+                        return;
                     }
-                    render();
+                    setBg(next);
                 });
             });
 
             fileEl.addEventListener("change", async function () {
                 var f = fileEl.files && fileEl.files[0];
                 if (!f) return;
-                var dataURL = await new Promise(function (resolve, reject) {
-                    var fr = new FileReader();
-                    fr.onload = function () { resolve(fr.result); };
-                    fr.onerror = reject;
-                    fr.readAsDataURL(f);
-                });
-                var im = await loadImage(dataURL, false);
-                if (im.naturalWidth > 1600) {
-                    var k = 1600 / im.naturalWidth;
-                    var small = document.createElement("canvas");
-                    small.width = 1600;
-                    small.height = Math.round(im.naturalHeight * k);
-                    small.getContext("2d").drawImage(im, 0, 0, small.width, small.height);
-                    im = await loadImage(small.toDataURL("image/jpeg", 0.9), false);
+                try {
+                    var dataURL = await new Promise(function (resolve, reject) {
+                        var fr = new FileReader();
+                        fr.onload = function () { resolve(fr.result); };
+                        fr.onerror = reject;
+                        fr.readAsDataURL(f);
+                    });
+                    var im = await loadImage(dataURL, false);
+                    if (im.naturalWidth > 1600) {
+                        var k = 1600 / im.naturalWidth;
+                        var small = document.createElement("canvas");
+                        small.width = 1600;
+                        small.height = Math.round(im.naturalHeight * k);
+                        small.getContext("2d").drawImage(im, 0, 0, small.width, small.height);
+                        im = await loadImage(small.toDataURL("image/jpeg", 0.9), false);
+                    }
+                    uploaded = im;
+                    bg = "upload";
+                    syncBg();
+                    setBgHint("已使用上传的图片。");
+                    render();
+                } catch (e) {
+                    setBgHint("这张图读不进来，换一张 JPG 或 PNG 试试。");
+                } finally {
+                    fileEl.value = "";
                 }
-                uploaded = im;
-                setBgHint("已使用上传的图片。");
-                render();
             });
 
             document.querySelectorAll('input[name="mode"]').forEach(function (radio) {
@@ -852,10 +879,23 @@
                 });
             });
 
+            function sameColor(a, b) {
+                return a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
+            }
+
             function syncColor() {
                 document.querySelectorAll(".sw[data-color]").forEach(function (b) {
-                    var mine = b.dataset.color === "auto" ? colorMode === "auto" : colorMode === "fixed";
-                    b.classList.toggle("on", mine);
+                    var on = b.dataset.color === "auto" ? colorMode === "auto" : colorMode === "fixed";
+                    b.classList.toggle("on", on);
+                    b.setAttribute("aria-pressed", on ? "true" : "false");
+                });
+                // 色块只是固定色的候选，选中态只跟当前固定色走，
+                // 否则「跟随图片」和某个色块会同时亮着
+                swatchRow.querySelectorAll("button").forEach(function (b) {
+                    var c = b.dataset.rgb.split(",").map(Number);
+                    var on = colorMode === "fixed" && sameColor(c, fixedColor);
+                    b.classList.toggle("on", on);
+                    b.setAttribute("aria-pressed", on ? "true" : "false");
                 });
                 colorHint.textContent = colorMode === "auto"
                     ? "跟随图片会自动取背景的主色调。"
@@ -885,10 +925,16 @@
                 render();
             });
 
+            var veilRaf = 0;
             veilEl.addEventListener("input", function () {
                 veil = Number(veilEl.value) / 100;
                 veilVal.textContent = veilEl.value + "%";
-                render();
+                // 拖动时每帧最多重画一次，别把 1024² 的 canvas 排成一长队
+                if (veilRaf) return;
+                veilRaf = requestAnimationFrame(function () {
+                    veilRaf = 0;
+                    render();
+                });
             });
 
             function syncModes() {
@@ -900,14 +946,28 @@
                 else modeHint.textContent = "自己填，可以填别的域名的链接。";
             }
 
+            var urlTimer = 0;
+            urlInput.addEventListener("input", function () {
+                if (mode !== "custom") {
+                    mode = "custom";
+                    syncModes();
+                }
+                // 输入时停手 450ms 就更新，不必等失焦
+                clearTimeout(urlTimer);
+                urlTimer = setTimeout(render, 450);
+            });
+
             urlInput.addEventListener("change", function () {
+                clearTimeout(urlTimer);
                 mode = "custom";
                 syncModes();
+                urlInput.value = normalize(urlInput.value);
                 render();
             });
 
             render();
             syncColor();
+            syncBg();
         })();
     </script>
 </body>

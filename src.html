@@ -154,25 +154,48 @@
         const overlay = document.getElementById("overlay");
         const declineButton = document.getElementById("decline-button");
         const acceptButton = document.getElementById("accept-button");
-        video.addEventListener("ended", function () {
-            window.location.href = "https://arcxingye.github.io/rr/qrcode";
-        });
+        var QR_URL = "https://arcxingye.github.io/rr/qrcode";
+        var jumped = false;
+
+        function goQr() {
+            if (jumped) return;
+            jumped = true;
+            window.location.href = QR_URL;
+        }
+
+        video.addEventListener("ended", goQr);
+        // 省电模式、编码不支持、CDN 挂了：遮罩已经藏了，必须给条出路
+        video.addEventListener("error", goQr);
+
         function buttonClick1(event) {
             event.preventDefault();
             overlay.hidden = true;
-            video.play();
+            var p = video.play();
+            if (p && p.catch) p.catch(goQr);
+            // 起来了但一直没进度，也不要让人对着黑屏
+            setTimeout(function () {
+                if (!jumped && video.currentTime < 0.2) goQr();
+            }, 6000);
             videoClick();
         }
+
         function buttonClick2(event) {
             window.location.href = "https://xingye.me/game/";
         }
+
         function videoClick(event) {
             if (event) event.preventDefault();
             const { documentElement } = document;
-            if (documentElement.requestFullscreen) documentElement.requestFullscreen();
-            else if (documentElement.mozRequestFullScreen) documentElement.mozRequestFullScreen();
-            else if (documentElement.webkitRequestFullscreen) documentElement.webkitRequestFullscreen();
-            else if (documentElement.msRequestFullscreen) documentElement.msRequestFullscreen();
+            const request = documentElement.requestFullscreen ||
+                documentElement.mozRequestFullScreen ||
+                documentElement.webkitRequestFullscreen ||
+                documentElement.msRequestFullscreen;
+            if (!request) return;
+            try {
+                const p = request.call(documentElement);
+                // 桌面浏览器经常拒绝全屏，别让它冒成未捕获的 rejection
+                if (p && p.catch) p.catch(function () {});
+            } catch (e) {}
         }
         acceptButton.addEventListener("click", buttonClick1);
         declineButton.addEventListener("click", buttonClick2);
