@@ -351,8 +351,8 @@
             <div class="swatch-row" id="swatchRow"></div>
             <p class="hint" id="colorHint">跟随图片会自动取背景的主色调。</p>
             <label class="veil">
-                <span>遮蔽强度 <b id="veilVal">70%</b></span>
-                <input id="veil" type="range" min="0" max="88" value="70" step="1">
+                <span>遮蔽强度 <b id="veilVal">50%</b></span>
+                <input id="veil" type="range" min="0" max="88" value="50" step="1">
             </label>
             <p class="hint">往右遮得更多、更好扫；往左底图更清楚。太暗的图会自动多补一层白。</p>
         </section>
@@ -409,12 +409,12 @@
             var seq = 0;
             var colorMode = "auto";
             var fixedColor = DARK_DEFAULT.slice();
-            var veil = 0.7;
-            // 模糊要比一格大得多：格间露出的一半背景若带纹理，
-            // 会跟点边缘一起被二值化成噪点，扫描器就分不出格。
-            var BG_FILTER = "saturate(0.7) brightness(1.12) blur(5px)";
+            var veil = 0.5;
+            // 背景压掉高频细节：格间露出的那一半背景若带纹理，
+            // 会跟点的边缘一起被二值化成噪点，扫描器就分不出格。
+            var BG_FILTER = "saturate(0.85) brightness(1.06) blur(4px)";
             // 每格背景亮度低于这个值就补白，补到大约这个亮度
-            var VEIL_TARGET = 205;
+            var VEIL_TARGET = 185;
 
             function salt(len) {
                 var out = "";
@@ -632,8 +632,8 @@
                 var src = document.createElement("canvas");
                 src.width = src.height = hi;
                 var hx = src.getContext("2d", { willReadFrequently: true });
-                // 这里不带 blur：1.5px 比一格还大，会把暗处平均成亮色
-                hx.filter = "saturate(0.7) brightness(1.12)";
+                // 这里不带 blur：模糊会把相邻格平均进来，蒙版就跟不上局部明暗
+                hx.filter = "saturate(0.85) brightness(1.06)";
                 drawCover(hx, im, hi, hi);
                 hx.filter = "none";
 
@@ -965,6 +965,7 @@
                 render();
             });
 
+            urlInput.value = makeURL();
             render();
             syncColor();
             syncBg();
