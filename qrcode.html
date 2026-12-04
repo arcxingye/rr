@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#111111">
+    <title>rr 二维码</title>
+    <style>
+        :root {
+            --bg: #101012;
+            --card: #1a1a1d;
+            --line: #2c2c31;
+            --fg: #f2f2f4;
+            --muted: #9a9aa2;
+            --red: #ff3b30;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px 16px 48px;
+            background: var(--bg);
+            color: var(--fg);
+            font: 15px/1.5 "Inter", -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        main {
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            margin: 0 0 4px;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: .02em;
+        }
+
+        .sub {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+
+        .label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+
+        .row {
+            display: flex;
+            gap: 8px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            min-width: 0;
+            height: 40px;
+            padding: 0 12px;
+            background: #0c0c0e;
+            color: var(--fg);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            font: 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--red);
+        }
+
+        .modes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 12px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .modes label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .modes input {
+            accent-color: var(--red);
+            margin: 0;
+        }
+
+        .modes label:has(input:checked) {
+            color: var(--fg);
+        }
+
+        .seg {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 40px;
+            padding: 0 16px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: transparent;
+            color: var(--fg);
+            font: 600 14px/1 inherit;
+            text-decoration: none;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn.ghost {
+            flex: 1;
+        }
+
+        .btn.ghost.on {
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        .btn.primary {
+            background: var(--red);
+            border-color: var(--red);
+            color: #fff;
+        }
+
+        .btn:disabled {
+            opacity: .45;
+            pointer-events: none;
+        }
+
+        .row .btn {
+            flex: 0 0 auto;
+            width: 52px;
+            padding: 0;
+        }
+
+        .hint {
+            margin: 10px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .hint.center {
+            text-align: center;
+            margin-top: 14px;
+        }
+
+        .preview {
+            margin: 16px 0 12px;
+            text-align: center;
+        }
+
+        .preview img {
+            width: 100%;
+            max-width: 320px;
+            height: auto;
+            border-radius: 12px;
+            background: #fff;
+            aspect-ratio: 1;
+            object-fit: contain;
+        }
+
+        figcaption {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 12px;
+            min-height: 18px;
+            overflow-wrap: anywhere;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .swatches {
+            display: flex;
+            gap: 8px;
+        }
+
+        .sw {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 34px;
+            padding: 0 14px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: transparent;
+            color: var(--muted);
+            font: 600 13px/1 inherit;
+            cursor: pointer;
+        }
+
+        .sw.on {
+            border-color: var(--red);
+            color: var(--fg);
+        }
+
+        .sw.pick {
+            position: relative;
+        }
+
+        .sw.pick input {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .swatch-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+            min-height: 0;
+        }
+
+        .swatch-row:empty {
+            display: none;
+        }
+
+        .swatch-row button {
+            width: 26px;
+            height: 26px;
+            padding: 0;
+            border: 2px solid transparent;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .swatch-row button.on {
+            border-color: var(--fg);
+        }
+
+        .veil {
+            display: block;
+            margin-top: 14px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .veil span {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .veil b {
+            color: var(--fg);
+            font-weight: 600;
+        }
+
+        .veil input {
+            width: 100%;
+            accent-color: var(--red);
+        }
+
+        .foot {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 28px;
+            font-size: 13px;
+        }
+
+        .foot a {
+            color: var(--muted);
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <header>
+            <h1>二维码</h1>
+            <p class="sub">随机路径 + 随机背景，生成即用</p>
+        </header>
+
+        <section class="card">
+            <label class="label" for="url">目标链接</label>
+            <div class="row">
+                <input id="url" type="text" spellcheck="false" autocomplete="off"
+                    value="https://arcxingye.github.io/rr/">
+                <button id="reroll" class="btn ghost" type="button" title="换一条链接">换</button>
+            </div>
+            <div class="modes">
+                <label><input type="radio" name="mode" value="random" checked> 随机路径</label>
+                <label><input type="radio" name="mode" value="pool"> 固定池</label>
+                <label><input type="radio" name="mode" value="custom"> 自定义</label>
+            </div>
+            <p class="hint" id="modeHint">随机路径走 404 兜底，最不容易被审核认出来。</p>
+        </section>
+
+        <section class="card">
+            <span class="label">背景</span>
+            <div class="seg">
+                <button class="btn ghost on" type="button" data-bg="acg">随机图源</button>
+                <button class="btn ghost" type="button" data-bg="upload">上传图片</button>
+                <button class="btn ghost" type="button" data-bg="solid">纯色</button>
+            </div>
+            <input id="file" type="file" accept="image/*" hidden>
+            <p class="hint" id="bgHint">图源 loliapi，每次刷新都是新的。</p>
+        </section>
+
+        <section class="card">
+            <span class="label">点阵颜色</span>
+            <div class="swatches">
+                <button class="sw" type="button" data-color="auto">跟随图片</button>
+                <label class="sw pick" title="自定义颜色" data-color="fixed">
+                    <input id="pick" type="color" value="#9b3464">
+                    <span>自定义</span>
+                </label>
+            </div>
+            <div class="swatch-row" id="swatchRow"></div>
+            <p class="hint" id="colorHint">跟随图片会自动取背景的主色调。</p>
+            <label class="veil">
+                <span>遮蔽强度 <b id="veilVal">70%</b></span>
+                <input id="veil" type="range" min="0" max="88" value="70" step="3">
+            </label>
+            <p class="hint">往右遮得更多、更好扫；往左底图更清楚。太暗的图会自动多补一层白。</p>
+        </section>
+
+        <figure class="preview">
+            <img id="img" alt="生成的二维码">
+            <figcaption id="status">正在生成…</figcaption>
+        </figure>
+
+        <div class="actions">
+            <a id="save" class="btn primary" download>保存图片</a>
+            <button id="copy" class="btn ghost" type="button">复制链接</button>
+            <button id="refresh" class="btn ghost" type="button">换背景</button>
+        </div>
+
+        <p class="hint center">微信里长按图片可以直接保存</p>
+
+        <nav class="foot">
+            <a href="./">起始页</a>
+            <a href="./README.md">说明</a>
+        </nav>
+    </main>
+
+    <script src="assets/qrcode.js"></script>
+    <script>
+        (function () {
+            var ORIGIN = "https://arcxingye.github.io/rr/";
+            var CHARS = "abcdefghijkmnpqrstuvwxyz23456789";
+            var SIZE = 1024;
+            var QUIET = 3;
+            var DARK_DEFAULT = [155, 52, 100];
+            var WHITE = [255, 255, 255];
+            var DARK = DARK_DEFAULT.slice();
+
+            var urlInput = document.getElementById("url");
+            var imgEl = document.getElementById("img");
+            var saveEl = document.getElementById("save");
+            var statusEl = document.getElementById("status");
+            var modeHint = document.getElementById("modeHint");
+            var bgHint = document.getElementById("bgHint");
+            var colorHint = document.getElementById("colorHint");
+            var fileEl = document.getElementById("file");
+            var pickEl = document.getElementById("pick");
+            var swatchRow = document.getElementById("swatchRow");
+            var veilEl = document.getElementById("veil");
+            var veilVal = document.getElementById("veilVal");
+
+            var mode = "random";
+            var bg = "acg";
+            var acgImg = null;
+            var uploaded = null;
+            var busy = false;
+            var seq = 0;
+            var colorMode = "auto";
+            var fixedColor = DARK_DEFAULT.slice();
+            var veil = 0.7;
+            // 模糊要比一格大得多：格间露出的一半背景若带纹理，
+            // 会跟点边缘一起被二值化成噪点，扫描器就分不出格。
+            var BG_FILTER = "saturate(0.7) brightness(1.12) blur(5px)";
+            // 每格背景亮度低于这个值就补白，补到大约这个亮度
+            var VEIL_TARGET = 205;
+
+            function salt(len) {
+                var out = "";
+                var buf = new Uint32Array(len);
+                crypto.getRandomValues(buf);
+                for (var i = 0; i < len; i++) out += CHARS[buf[i] % CHARS.length];
+                return out;
+            }
+
+            function makeURL() {
+                if (mode === "random") return ORIGIN + salt(7);
+                if (mode === "pool") {
+                    var letter = "abc"[Math.floor(Math.random() * 3)];
+                    var n = 1 + Math.floor(Math.random() * 50);
+                    return ORIGIN + "Random/" + letter + n;
+                }
+                return urlInput.value.trim() || ORIGIN;
+            }
+
+            function normalize(value) {
+                var v = value.trim();
+                if (!v) return ORIGIN;
+                if (/^https?:\/\//i.test(v)) return v;
+                if (/^[\w-]+(\.[\w-]+)+(\/|$|\?|#)/.test(v)) return "https://" + v;
+                return ORIGIN + v.replace(/^\/+/, "").replace(/^rr\//, "");
+            }
+
+            function rgb(c) {
+                return "rgb(" + c[0] + "," + c[1] + "," + c[2] + ")";
+            }
+
+            function loadImage(src, cors) {
+                return new Promise(function (resolve, reject) {
+                    var im = new Image();
+                    if (cors) im.crossOrigin = "anonymous";
+                    im.onload = function () { resolve(im); };
+                    im.onerror = function () { reject(new Error("图片加载失败")); };
+                    im.src = src;
+                });
+            }
+
+            function drawCover(ctx, im, w, h) {
+                var scale = Math.max(w / im.naturalWidth, h / im.naturalHeight);
+                var dw = im.naturalWidth * scale;
+                var dh = im.naturalHeight * scale;
+                ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh);
+            }
+
+            function paintFinders(ctx, n, cell) {
+                var spots = [[0, 0], [0, n - 7], [n - 7, 0]];
+                var inner = Math.max(1, cell * 0.75);
+                spots.forEach(function (s) {
+                    var x = (s[0] + QUIET) * cell;
+                    var y = (s[1] + QUIET) * cell;
+                    var pad = (cell - inner) / 2;
+                    ctx.fillStyle = "rgba(255,255,255,0.94)";
+                    ctx.fillRect(x - cell * 0.6, y - cell * 0.6, 7 * cell + cell * 1.2, 7 * cell + cell * 1.2);
+                    ctx.fillStyle = rgb(DARK);
+                    ctx.fillRect(x + pad, y + pad, 7 * cell - pad * 2, 7 * cell - pad * 2);
+                    ctx.fillStyle = rgb(WHITE);
+                    ctx.fillRect(x + cell, y + cell, 5 * cell, 5 * cell);
+                    ctx.fillStyle = rgb(DARK);
+                    ctx.fillRect(x + 2 * cell + pad, y + 2 * cell + pad, 3 * cell - pad * 2, 3 * cell - pad * 2);
+                });
+            }
+
+            function hexToRgb(hex) {
+                var m = /^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(hex);
+                if (!m) return DARK_DEFAULT.slice();
+                return [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)];
+            }
+
+            function rgbToHex(c) {
+                return "#" + c.map(function (v) {
+                    return ("0" + v.toString(16)).slice(-2);
+                }).join("");
+            }
+
+            function luminance(c) {
+                return (c[0] * 299 + c[1] * 587 + c[2] * 114) / 1000;
+            }
+
+            function distance(a, b) {
+                var dr = a[0] - b[0], dg = a[1] - b[1], db = a[2] - b[2];
+                return Math.sqrt(dr * dr * 0.3 + dg * dg * 0.59 + db * db * 0.11);
+            }
+
+            // 从背景取色：找出现最多的饱和色簇，压暗到可读，太灰就退默认紫红
+            function samplePalette(im) {
+                var w = 64;
+                var h = Math.max(1, Math.round(im.naturalHeight / im.naturalWidth * w));
+                var cv = document.createElement("canvas");
+                cv.width = w;
+                cv.height = h;
+                var cx = cv.getContext("2d", { willReadFrequently: true });
+                cx.filter = "saturate(0.6) brightness(1.14)";
+                cx.drawImage(im, 0, 0, w, h);
+                cx.filter = "none";
+
+                var data;
+                try {
+                    data = cx.getImageData(0, 0, w, h).data;
+                } catch (e) {
+                    return [];
+                }
+
+                var buckets = {};
+                for (var i = 0; i < data.length; i += 4) {
+                    var c = [data[i], data[i + 1], data[i + 2]];
+                    var mx = Math.max.apply(null, c);
+                    var mn = Math.min.apply(null, c);
+                    if (mx < 40 || mx > 250) continue;
+                    var sat = mx === 0 ? 0 : (mx - mn) / mx;
+                    if (sat < 0.18) continue;
+                    var key = (c[0] >> 5) + "," + (c[1] >> 5) + "," + (c[2] >> 5);
+                    if (!buckets[key]) buckets[key] = { n: 0, sum: [0, 0, 0] };
+                    buckets[key].n++;
+                    buckets[key].sum[0] += c[0];
+                    buckets[key].sum[1] += c[1];
+                    buckets[key].sum[2] += c[2];
+                }
+
+                var list = Object.keys(buckets).map(function (k) {
+                    var b = buckets[k];
+                    return {
+                        n: b.n,
+                        c: b.sum.map(function (s) { return Math.round(s / b.n); })
+                    };
+                }).sort(function (a, b) { return b.n - a.n; });
+
+                var out = [];
+                for (var j = 0; j < list.length && out.length < 5; j++) {
+                    var cand = list[j].c;
+                    if (out.every(function (o) { return distance(o, cand) > 55; })) out.push(cand);
+                }
+
+                if (!out.length) return [];
+
+                var base = out[0];
+                var lum = luminance(base);
+                var target = 42;
+                var k = lum > 0 ? target / lum : 1;
+                if (k > 1) k = 1;
+                // 有些背景主色本身很浅，压到底也还是灰；再补一道绝对上限
+                return out.map(function (c) {
+                    var d = c.map(function (v) { return Math.min(255, Math.round(v * k)); });
+                    var dl = luminance(d);
+                    if (dl > 78) {
+                        var k2 = 78 / dl;
+                        d = d.map(function (v) { return Math.round(v * k2); });
+                    }
+                    return d;
+                });
+            }
+
+            function currentColor(im) {
+                if (colorMode === "auto" && im) {
+                    var palette = samplePalette(im);
+                    if (palette.length) {
+                        DARK = palette[0];
+                        renderSwatches(palette);
+                    }
+                }
+                return DARK;
+            }
+
+            function renderSwatches(palette) {
+                swatchRow.textContent = "";
+                if (!palette || !palette.length) return;
+                palette.forEach(function (c, idx) {
+                    var b = document.createElement("button");
+                    b.type = "button";
+                    b.style.background = "rgb(" + c.join(",") + ")";
+                    b.title = rgbToHex(c);
+                    if (idx === 0) b.className = "on";
+                    b.addEventListener("click", function () {
+                        colorMode = "fixed";
+                        fixedColor = c;
+                        DARK = c;
+                        syncColor();
+                        renderSwatches(palette);
+                        swatchRow.children[idx].classList.add("on");
+                        render();
+                    });
+                    swatchRow.appendChild(b);
+                });
+            }
+
+            // 参考图是密集矩阵，URL 短时自动版本只有 25×25，点会被放大。
+            // 这里提升到「模块数 ≥ 45」的最低版本，保持点阵细密。
+            function makeQr(text) {
+                var auto = qrcode(0, "H");
+                auto.addData(text, "Byte");
+                auto.make();
+                if (auto.getModuleCount() >= 45) return auto;
+
+                var want = auto.getModuleCount();
+                for (var ver = 1; ver <= 40; ver++) {
+                    if (ver * 4 + 17 <= want) continue;
+                    try {
+                        var q = qrcode(ver, "H");
+                        q.addData(text, "Byte");
+                        q.make();
+                        if (q.getModuleCount() >= 45) return q;
+                    } catch (e) {}
+                }
+                return auto;
+            }
+
+            // 按格采样背景亮度，逐格生成白度蒙版：
+            // 只为保住局部对比，亮格几乎不洗，暗格才补满
+            function paintVeil(ctx, im, total) {
+                // 取样要远高于格数，否则一格内的细节被抹平
+                var ss = 4;
+                var hi = total * ss;
+                var src = document.createElement("canvas");
+                src.width = src.height = hi;
+                var hx = src.getContext("2d", { willReadFrequently: true });
+                // 这里不带 blur：1.5px 比一格还大，会把暗处平均成亮色
+                hx.filter = "saturate(0.7) brightness(1.12)";
+                drawCover(hx, im, hi, hi);
+                hx.filter = "none";
+
+                var data;
+                try {
+                    data = hx.getImageData(0, 0, hi, hi).data;
+                } catch (e) {
+                    return false;
+                }
+
+                var small = document.createElement("canvas");
+                small.width = small.height = total;
+                var sx = small.getContext("2d");
+                var out = sx.createImageData(total, total);
+                for (var r = 0; r < total; r++) {
+                    for (var c = 0; c < total; c++) {
+                        var sum = 0;
+                        for (var y = 0; y < ss; y++) {
+                            var row = (r * ss + y) * hi;
+                            for (var x = 0; x < ss; x++) {
+                                var o = (row + c * ss + x) * 4;
+                                sum += (data[o] * 299 + data[o + 1] * 587 + data[o + 2] * 114) / 1000;
+                            }
+                        }
+                        var l = sum / (ss * ss);
+                        var k = (VEIL_TARGET - l) / (VEIL_TARGET - 55);
+                        var p = (r * total + c) * 4;
+                        out.data[p] = out.data[p + 1] = out.data[p + 2] = 255;
+                        out.data[p + 3] = Math.round(Math.max(veil, Math.min(1, k)) * 255);
+                    }
+                }
+                sx.putImageData(out, 0, 0);
+
+                // 放大时开平滑：白度值本身已按格算准，
+                // 宁可让暗处补的白轻微溢出，也别出现方块拼接感
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = "high";
+                ctx.drawImage(small, 0, 0, total, total, 0, 0, SIZE, SIZE);
+                return true;
+            }
+
+            function buildCanvas(text, im) {
+                var qr = makeQr(text);
+
+                var n = qr.getModuleCount();
+                var total = n + QUIET * 2;
+                var cell = SIZE / total;
+                var dot = cell * 0.55;
+                var inset = (cell - dot) / 2;
+
+                var canvas = document.createElement("canvas");
+                canvas.width = canvas.height = SIZE;
+                var ctx = canvas.getContext("2d");
+
+                if (im) {
+                    // 背景弱化：降饱和、提亮、轻模糊，让点阵压得住
+                    ctx.filter = BG_FILTER;
+                    drawCover(ctx, im, SIZE, SIZE);
+                    ctx.filter = "none";
+
+                    // 逐格补白：亮处留白少，暗处补到 VEIL_TARGET，滑块只兜底最少补多少
+                    if (!paintVeil(ctx, im, total)) {
+                        ctx.fillStyle = "rgba(255,255,255," + veil + ")";
+                        ctx.fillRect(0, 0, SIZE, SIZE);
+                    }
+                } else {
+                    ctx.fillStyle = "#fff";
+                    ctx.fillRect(0, 0, SIZE, SIZE);
+                }
+
+                for (var r = 0; r < n; r++) {
+                    for (var c = 0; c < n; c++) {
+                        if (!qr.isDark(r, c)) continue;
+                        ctx.fillStyle = rgb(DARK);
+                        ctx.fillRect((c + QUIET) * cell + inset, (r + QUIET) * cell + inset, dot, dot);
+                    }
+                }
+
+                paintFinders(ctx, n, cell);
+                return canvas;
+            }
+
+            function setStatus(text) {
+                statusEl.textContent = text;
+            }
+
+            function setBgHint(text) {
+                bgHint.textContent = text;
+            }
+
+            async function pickBackground() {
+                if (bg === "solid") return null;
+                if (bg === "upload") return uploaded;
+                if (acgImg) return acgImg;
+                var im = await loadImage(
+                    "https://www.loliapi.com/acg/?t=" + Date.now(),
+                    true
+                );
+                acgImg = im;
+                return im;
+            }
+
+            async function render() {
+                var text = normalize(urlInput.value);
+                urlInput.value = text;
+                var mine = ++seq;
+                if (busy) return;
+                busy = true;
+                setStatus("正在生成…");
+
+                var im = null;
+                try {
+                    im = await pickBackground();
+                } catch (e) {
+                    setBgHint("图源没取到，这次用纯色。");
+                }
+                if (mine !== seq) { busy = false; render(); return; }
+
+                var canvas;
+                if (colorMode === "auto" && im) currentColor(im);
+                else DARK = fixedColor;
+                try {
+                    canvas = buildCanvas(text, im);
+                } catch (e) {
+                    busy = false;
+                    setStatus("链接太长或生成失败");
+                    return;
+                }
+
+                var dataURL;
+                try {
+                    dataURL = canvas.toDataURL("image/png");
+                } catch (e) {
+                    canvas = buildCanvas(text, null);
+                    dataURL = canvas.toDataURL("image/png");
+                    setBgHint("图片跨域被污染，这次用纯色。");
+                }
+
+                imgEl.src = dataURL;
+                var slug = text.replace(ORIGIN, "").replace(/^rr\//, "").replace(/[^\w\-]+/g, "-").replace(/^-+|-+$/g, "");
+                saveEl.href = dataURL;
+                saveEl.download = "rr-" + (slug.slice(0, 32) || "qrcode") + ".png";
+                setStatus(text);
+                busy = false;
+            }
+
+            document.getElementById("reroll").addEventListener("click", function () {
+                if (mode === "custom") mode = "random", syncModes();
+                urlInput.value = makeURL();
+                render();
+            });
+
+            document.getElementById("refresh").addEventListener("click", function () {
+                acgImg = null;
+                render();
+            });
+
+            var copyEl = document.getElementById("copy");
+            copyEl.addEventListener("click", async function () {
+                try {
+                    await navigator.clipboard.writeText(normalize(urlInput.value));
+                    copyEl.textContent = "已复制";
+                } catch (e) {
+                    urlInput.select();
+                    copyEl.textContent = "请手动复制";
+                }
+                setTimeout(function () { copyEl.textContent = "复制链接"; }, 1400);
+            });
+
+            document.querySelectorAll(".seg .btn").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    bg = btn.dataset.bg;
+                    document.querySelectorAll(".seg .btn").forEach(function (b) {
+                        b.classList.toggle("on", b === btn);
+                    });
+                    if (bg === "upload") {
+                        setBgHint(uploaded ? "用上传的图片做背景。" : "选一张图片，会压进二维码里。");
+                        if (!uploaded) return fileEl.click();
+                    } else if (bg === "solid") {
+                        setBgHint("白底纯色。");
+                    } else {
+                        setBgHint("图源 loliapi，每次刷新都是新的。");
+                    }
+                    render();
+                });
+            });
+
+            fileEl.addEventListener("change", async function () {
+                var f = fileEl.files && fileEl.files[0];
+                if (!f) return;
+                var dataURL = await new Promise(function (resolve, reject) {
+                    var fr = new FileReader();
+                    fr.onload = function () { resolve(fr.result); };
+                    fr.onerror = reject;
+                    fr.readAsDataURL(f);
+                });
+                var im = await loadImage(dataURL, false);
+                if (im.naturalWidth > 1600) {
+                    var k = 1600 / im.naturalWidth;
+                    var small = document.createElement("canvas");
+                    small.width = 1600;
+                    small.height = Math.round(im.naturalHeight * k);
+                    small.getContext("2d").drawImage(im, 0, 0, small.width, small.height);
+                    im = await loadImage(small.toDataURL("image/jpeg", 0.9), false);
+                }
+                uploaded = im;
+                setBgHint("已使用上传的图片。");
+                render();
+            });
+
+            document.querySelectorAll('input[name="mode"]').forEach(function (radio) {
+                radio.addEventListener("change", function () {
+                    mode = radio.value;
+                    syncModes();
+                    urlInput.value = makeURL();
+                    render();
+                });
+            });
+
+            function syncColor() {
+                document.querySelectorAll(".sw[data-color]").forEach(function (b) {
+                    var mine = b.dataset.color === "auto" ? colorMode === "auto" : colorMode === "fixed";
+                    b.classList.toggle("on", mine);
+                });
+                colorHint.textContent = colorMode === "auto"
+                    ? "跟随图片会自动取背景的主色调。"
+                    : "使用自定义颜色 " + rgbToHex(fixedColor) + "。";
+            }
+
+            document.querySelector('[data-color="auto"]').addEventListener("click", function () {
+                colorMode = "auto";
+                syncColor();
+                render();
+            });
+
+            pickEl.addEventListener("input", function () {
+                colorMode = "fixed";
+                fixedColor = hexToRgb(pickEl.value);
+                DARK = fixedColor;
+                syncColor();
+                render();
+            });
+
+            pickEl.parentNode.addEventListener("click", function () {
+                if (colorMode === "fixed") return;
+                colorMode = "fixed";
+                fixedColor = hexToRgb(pickEl.value);
+                DARK = fixedColor;
+                syncColor();
+                render();
+            });
+
+            veilEl.addEventListener("input", function () {
+                veil = Number(veilEl.value) / 100;
+                veilVal.textContent = veilEl.value + "%";
+                render();
+            });
+
+            function syncModes() {
+                document.querySelectorAll('input[name="mode"]').forEach(function (r) {
+                    r.checked = r.value === mode;
+                });
+                if (mode === "random") modeHint.textContent = "随机路径走 404 兜底，最不容易被审核认出来。";
+                else if (mode === "pool") modeHint.textContent = "指向仓库里现成的 150 个外壳页，不经过 404。";
+                else modeHint.textContent = "自己填，可以填别的域名的链接。";
+            }
+
+            urlInput.addEventListener("change", function () {
+                mode = "custom";
+                syncModes();
+                render();
+            });
+
+            render();
+            syncColor();
+        })();
+    </script>
+</body>
+
+</html>
