@@ -125,6 +125,16 @@
             margin-top: 10px;
         }
 
+        .lhead.sub {
+            margin-top: 14px;
+            margin-bottom: 8px;
+        }
+
+        .styles label {
+            font-weight: 500;
+            font-size: 12px;
+        }
+
         .modes label {
             position: relative;
             flex: 1;
@@ -406,6 +416,18 @@
                 <label><input type="radio" name="mode" value="pool"> 固定池</label>
                 <label><input type="radio" name="mode" value="custom"> 自定义</label>
             </div>
+            <div class="lhead sub">
+                <span class="label">怎么写</span>
+                <span class="state" id="styleHint">原样</span>
+            </div>
+            <div class="modes styles">
+                <label><input type="radio" name="style" value="plain" checked> 原样</label>
+                <label><input type="radio" name="style" value="query"> 查询串</label>
+                <label><input type="radio" name="style" value="hash"> 假路径</label>
+                <label><input type="radio" name="style" value="enc"> 编码</label>
+                <label><input type="radio" name="style" value="dot"> 点段</label>
+                <label><input type="radio" name="style" value="mix"> 混合</label>
+            </div>
         </section>
 
         <section class="card">
@@ -501,6 +523,7 @@
             var saveEl = document.getElementById("save");
             var statusEl = document.getElementById("status");
             var modeHint = document.getElementById("modeHint");
+            var styleHint = document.getElementById("styleHint");
             var bgHint = document.getElementById("bgHint");
             var colorHint = document.getElementById("colorHint");
             var fileEl = document.getElementById("file");
@@ -514,6 +537,9 @@
             var refreshEl = document.getElementById("refresh");
 
             var mode = "token";
+            var style = "plain";
+            var mixPick = "query";
+            var lastEncoded = "";
             var bg = "acg";
             var acgImg = null;
             var uploaded = null;
@@ -559,6 +585,54 @@
                 if (/^https?:\/\//i.test(v)) return v;
                 if (/^[\w-]+(\.[\w-]+)+(\/|$|\?|#)/.test(v)) return "https://" + v;
                 return ORIGIN + v.replace(/^\/+/, "").replace(/^rr\//, "");
+            }
+
+            // 同一个页面换一种写法：路径、后缀、编码各自不同，
+            // 但线上都解析到同一份文件，拉黑整条字符串就不够用了
+            function encodePart(rest) {
+                // 别动末尾两个字符：Pages 会拿扩展名判断类型，
+                // ".ht%6C%6D" 这种整串编码过的后缀会 404
+                var cut = rest.length;
+                if (rest.charAt(cut - 1) === "/") cut--;
+                var seg = rest.slice(0, cut);
+                var dot = seg.lastIndexOf(".");
+                var body = dot > seg.lastIndexOf("/") ? seg.slice(0, dot) : seg;
+
+                var chars = rest.split("");
+                var hits = 0;
+                for (var i = body.length - 1; i >= 0 && hits < 2; i--) {
+                    if (/[a-z0-9]/i.test(chars[i])) {
+                        chars[i] = "%" + chars[i].charCodeAt(0).toString(16).toUpperCase();
+                        hits++;
+                    }
+                }
+                return chars.join("");
+            }
+
+            function applyStyle(url) {
+                var s = style;
+                if (s === "mix") s = mixPick;
+                // 外链不动，只改自家链接
+                if (s === "plain" || url.indexOf(ORIGIN) !== 0) return url;
+                var rest = url.slice(ORIGIN.length);
+                if (s === "query") {
+                    return url + (url.indexOf("?") >= 0 ? "&" : "?") + "s=" + salt(4);
+                }
+                if (s === "hash") return url.replace(/#.*$/, "") + "#/watch/" + salt(3);
+                if (s === "dot") return ORIGIN + salt(1) + "/../" + rest.replace(/^\/+/, "");
+                if (s === "enc") return ORIGIN + encodePart(rest);
+                if (s === "suffix") {
+                    // Pages 认不带 .html 的写法，路径越短越不像文件
+                    var bare = rest.replace(/\.html$/, "");
+                    if (bare === rest) {
+                        return url + (url.indexOf("?") >= 0 ? "&" : "?") + "s=" + salt(4);
+                    }
+                    return ORIGIN + bare;
+                }
+                var host = new URL(url).host;
+                if (s === "host") return url.replace(host, host.toUpperCase());
+                if (s === "port") return url.replace(host, host + ":443");
+                return url;
             }
 
             function rgb(c) {
@@ -888,6 +962,10 @@
 
             async function render() {
                 var text = normalize(urlInput.value);
+                // 输入框留规范地址，二维码里放变形后的那串，改背景不会越滚越长
+                var encoded = applyStyle(text);
+                encoded = encoded.length > 900 ? text : encoded;
+                lastEncoded = encoded;
                 // 正在输入时不要回写规范化后的链接，否则光标会跳、字被改
                 if (document.activeElement !== urlInput) urlInput.value = text;
                 var mine = ++seq;
@@ -907,7 +985,7 @@
                 if (colorMode === "auto" && im) currentColor(im);
                 else DARK = fixedColor;
                 try {
-                    canvas = buildCanvas(text, im);
+                    canvas = buildCanvas(encoded, im);
                 } catch (e) {
                     busy = false;
                     setStatus("链接太长或生成失败");
@@ -918,7 +996,7 @@
                 try {
                     dataURL = canvas.toDataURL("image/png");
                 } catch (e) {
-                    canvas = buildCanvas(text, null);
+                    canvas = buildCanvas(encoded, null);
                     dataURL = canvas.toDataURL("image/png");
                     setBgHint("跨域污染，改用纯色", true);
                 }
@@ -928,16 +1006,18 @@
                 saveEl.href = dataURL;
                 saveEl.download = "rr-" + (slug.slice(0, 32) || "qrcode") + ".png";
                 saveEl.setAttribute("aria-disabled", "false");
-                setStatus(text);
+                setStatus(encoded);
                 busy = false;
             }
 
             document.getElementById("reroll").addEventListener("click", function () {
                 if (mode === "custom") mode = "token", syncModes();
+                if (style === "mix") pickMix();
                 urlInput.value = makeURL();
                 render();
             });
 
+            // 复制出去的是二维码里那一串，不是输入框里的规范地址
             document.getElementById("refresh").addEventListener("click", function () {
                 acgImg = null;
                 render();
@@ -946,7 +1026,7 @@
             var copyEl = document.getElementById("copy");
             copyEl.addEventListener("click", async function () {
                 try {
-                    await navigator.clipboard.writeText(normalize(urlInput.value));
+                    await navigator.clipboard.writeText(lastEncoded || normalize(urlInput.value));
                     copyEl.textContent = "已复制";
                 } catch (e) {
                     urlInput.select();
@@ -1109,10 +1189,37 @@
                 document.querySelectorAll('input[name="mode"]').forEach(function (r) {
                     r.checked = r.value === mode;
                 });
+                document.querySelectorAll('input[name="style"]').forEach(function (r) {
+                    r.checked = r.value === style;
+                });
                 if (mode === "token") modeHint.textContent = "静态目录，200";
                 else if (mode === "raw") modeHint.textContent = "靠 404 兜底";
                 else if (mode === "pool") modeHint.textContent = "150 个旧外壳";
                 else modeHint.textContent = "任意链接";
+
+                styleHint.textContent = {
+                    plain: "原样",
+                    query: "加 ?s=",
+                    hash: "#/watch/",
+                    enc: "百分号",
+                    dot: "前缀 + 回退",
+                    mix: "随机挑一种"
+                }[style] || "原样";
+                styleHint.classList.toggle("bad", false);
+            }
+
+            document.querySelectorAll('input[name="style"]').forEach(function (radio) {
+                radio.addEventListener("change", function () {
+                    style = radio.value;
+                    if (style === "mix") pickMix();
+                    syncModes();
+                    render();
+                });
+            });
+
+            function pickMix() {
+                var pool = ["query", "hash", "enc", "dot", "host", "port", "suffix"];
+                mixPick = pool[Math.floor(Math.random() * pool.length)];
             }
 
             var urlTimer = 0;
