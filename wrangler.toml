@@ -1,0 +1,8 @@
+name = "rr"
+compatibility_date = "2026-12-05"
+
+# 纯静态：整个仓库当资源，缺页交给 404.html（它会随机拐去诱饵页）
+[assets]
+directory = "."
+not_found_handling = "404-page"
+html_handling = "auto-trailing-slash"
