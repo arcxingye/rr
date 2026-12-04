@@ -1,6 +1,10 @@
 .git
 .gitignore
 .github
+.wrangler
 wrangler.toml
 .assetsignore
+_redirects
+netlify.toml
+vercel.json
 *.py
