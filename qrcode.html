@@ -71,6 +71,32 @@
             text-transform: uppercase;
         }
 
+        /* 标签行：左边标题，右边当前状态，省掉一整段小字 */
+        .lhead {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .lhead .label {
+            margin-bottom: 0;
+        }
+
+        .state {
+            min-width: 0;
+            color: #77777f;
+            font-size: 12px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .state.bad {
+            color: #e0a03a;
+        }
+
         .row {
             display: flex;
             gap: 8px;
@@ -95,27 +121,42 @@
 
         .modes {
             display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-            margin-top: 12px;
-            font-size: 13px;
-            color: var(--muted);
+            gap: 6px;
+            margin-top: 10px;
         }
 
         .modes label {
+            position: relative;
+            flex: 1;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            justify-content: center;
+            height: 32px;
+            padding: 0 4px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            color: var(--muted);
+            font: 600 13px/1 inherit;
+            white-space: nowrap;
             cursor: pointer;
         }
 
-        .modes input {
-            accent-color: var(--red);
-            margin: 0;
+        .modes label:has(input:checked) {
+            border-color: var(--red);
+            color: var(--red);
         }
 
-        .modes label:has(input:checked) {
-            color: var(--fg);
+        .modes label:has(input:focus-visible),
+        .seg .btn:focus-visible,
+        .sw:focus-visible {
+            outline: 2px solid var(--red);
+            outline-offset: 2px;
+        }
+
+        .modes input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
         }
 
         .seg {
@@ -191,15 +232,21 @@
             padding: 0;
         }
 
-        .hint {
-            margin: 10px 0 0;
-            color: var(--muted);
+        .note {
+            margin: 12px 0 18px;
+            text-align: center;
+            color: #77777f;
             font-size: 12px;
         }
 
-        .hint.center {
-            text-align: center;
-            margin-top: 14px;
+        .note.warn {
+            margin: 12px 0 0;
+            text-align: left;
+            color: #e0a03a;
+        }
+
+        .note[hidden] {
+            display: none;
         }
 
         .preview {
@@ -232,10 +279,11 @@
 
         .swatches {
             display: flex;
-            gap: 8px;
+            gap: 6px;
         }
 
         .sw {
+            flex: 1;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -292,15 +340,13 @@
 
         .veil {
             display: block;
-            margin-top: 14px;
-            font-size: 12px;
-            color: var(--muted);
+            margin-top: 16px;
         }
 
-        .veil span {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 6px;
+        .veil .lhead {
+            margin-bottom: 2px;
+            color: var(--muted);
+            font-size: 12px;
         }
 
         .veil b {
@@ -310,7 +356,17 @@
 
         .veil input {
             width: 100%;
+            margin: 0;
             accent-color: var(--red);
+        }
+
+        /* 两端刻度：哪个方向更保险不用写句子 */
+        .scale {
+            display: flex;
+            justify-content: space-between;
+            margin-top: -2px;
+            color: #6d6d75;
+            font-size: 11px;
         }
 
         .foot {
@@ -331,38 +387,45 @@
     <main>
         <header>
             <h1>二维码</h1>
-            <p class="sub">随机落地页 + 随机背景，生成即用</p>
+            <p class="sub">随机背景 · 本地生成</p>
         </header>
 
         <section class="card">
-            <label class="label" for="url">目标链接</label>
+            <div class="lhead">
+                <label class="label" for="url">目标链接</label>
+                <span class="state" id="modeHint">静态目录，200</span>
+            </div>
             <div class="row">
                 <input id="url" type="text" spellcheck="false" autocomplete="off"
                     value="https://arcxingye.github.io/rr/">
                 <button id="reroll" class="btn ghost" type="button" title="换一条链接">换</button>
             </div>
             <div class="modes">
-                <label><input type="radio" name="mode" value="token" checked> 随机落地页</label>
-                <label><input type="radio" name="mode" value="raw"> 裸随机路径</label>
+                <label><input type="radio" name="mode" value="token" checked> 落地页</label>
+                <label><input type="radio" name="mode" value="raw"> 裸路径</label>
                 <label><input type="radio" name="mode" value="pool"> 固定池</label>
                 <label><input type="radio" name="mode" value="custom"> 自定义</label>
             </div>
-            <p class="hint" id="modeHint">落地页是现成的静态目录，打不开时才落到 404。</p>
         </section>
 
         <section class="card">
-            <span class="label">背景</span>
+            <div class="lhead">
+                <span class="label">背景</span>
+                <span class="state" id="bgHint">每次不同</span>
+            </div>
             <div class="seg">
                 <button class="btn ghost on" type="button" data-bg="acg">随机图源</button>
                 <button class="btn ghost" type="button" data-bg="upload">上传图片</button>
                 <button class="btn ghost" type="button" data-bg="solid">纯色</button>
             </div>
             <input id="file" type="file" accept="image/*" hidden>
-            <p class="hint" id="bgHint">图源 loliapi，每次刷新都是新的。</p>
         </section>
 
         <section class="card">
-            <span class="label">点阵颜色</span>
+            <div class="lhead">
+                <span class="label">点阵颜色</span>
+                <span class="state" id="colorHint">跟随图片</span>
+            </div>
             <div class="swatches">
                 <button class="sw" type="button" data-color="auto">跟随图片</button>
                 <label class="sw pick" title="自定义颜色" data-color="fixed">
@@ -371,16 +434,17 @@
                 </label>
             </div>
             <div class="swatch-row" id="swatchRow"></div>
-            <p class="hint" id="colorHint">跟随图片会自动取背景的主色调。</p>
             <label class="veil">
-                <span>遮蔽强度 <b id="veilVal">30%</b></span>
+                <span class="lhead"><span>遮蔽强度</span> <b id="veilVal">30%</b></span>
                 <input id="veil" type="range" min="0" max="88" value="30" step="1">
+                <span class="scale"><span>透出原图</span><span>更保险</span></span>
             </label>
             <label class="veil">
-                <span>暗部补白 <b id="boostVal">100%</b></span>
+                <span class="lhead"><span>暗部补白</span> <b id="boostVal">100%</b></span>
                 <input id="boost" type="range" min="0" max="100" value="100" step="1">
+                <span class="scale"><span>不补</span><span>补满</span></span>
             </label>
-            <p class="hint">往右更保险，往左更清楚。都拉到 0 就是原图直接盖码，实测多数底图会扫不出来。</p>
+            <p class="note warn" id="tuneNote" hidden>两根都拉到底就是原图直接盖码，多半扫不出来</p>
         </section>
 
         <figure class="preview">
@@ -393,11 +457,13 @@
             <button id="copy" class="btn ghost" type="button">复制链接</button>
             <button id="refresh" class="btn ghost" type="button">换背景</button>
         </div>
-
-        <p class="hint center">微信里长按图片可以直接保存</p>
+        <p class="note">微信里长按图片即可保存</p>
 
         <section class="card">
-            <span class="label">示例</span>
+            <div class="lhead">
+                <span class="label">示例</span>
+                <span class="state">都能扫</span>
+            </div>
             <div class="samples">
                 <a href="Image/1.jpg" target="_blank" rel="noopener"><img src="Image/1.jpg" alt="示例二维码 1" loading="lazy"></a>
                 <a href="Image/2.jpg" target="_blank" rel="noopener"><img src="Image/2.jpg" alt="示例二维码 2" loading="lazy"></a>
@@ -410,7 +476,6 @@
                 <a href="Image/9.jpg" target="_blank" rel="noopener"><img src="Image/9.jpg" alt="示例二维码 9" loading="lazy"></a>
                 <a href="Image/10.jpg" target="_blank" rel="noopener"><img src="Image/10.jpg" alt="示例二维码 10" loading="lazy"></a>
             </div>
-            <p class="hint">往期成品，都能扫；点开看大图。</p>
         </section>
 
         <nav class="foot">
@@ -446,6 +511,7 @@
             var veilVal = document.getElementById("veilVal");
             var boostEl = document.getElementById("boost");
             var boostVal = document.getElementById("boostVal");
+            var tuneNote = document.getElementById("tuneNote");
             var refreshEl = document.getElementById("refresh");
 
             var mode = "token";
@@ -481,9 +547,10 @@
                 }
                 if (mode === "raw") return ORIGIN + salt(7);
                 if (mode === "pool") {
-                    var letter = "abc"[Math.floor(Math.random() * 3)];
-                    var n = 1 + Math.floor(Math.random() * 50);
-                    return ORIGIN + "Random/" + letter + n;
+                    // d 组是带新伪装页的外壳，只有 1..10
+                    var letter = "abcd"[Math.floor(Math.random() * 4)];
+                    var max = letter === "d" ? 10 : 50;
+                    return ORIGIN + "Random/" + letter + (1 + Math.floor(Math.random() * max));
                 }
                 return urlInput.value.trim() || ORIGIN;
             }
@@ -795,8 +862,9 @@
                 statusEl.textContent = text;
             }
 
-            function setBgHint(text) {
+            function setBgHint(text, bad) {
                 bgHint.textContent = text;
+                bgHint.classList.toggle("bad", !!bad);
             }
 
             async function pickBackground() {
@@ -833,7 +901,7 @@
                 try {
                     im = await pickBackground();
                 } catch (e) {
-                    setBgHint("图源没取到，这次用纯色。");
+                    setBgHint("图源没取到，改用纯色", true);
                 }
                 if (mine !== seq) { busy = false; render(); return; }
 
@@ -854,7 +922,7 @@
                 } catch (e) {
                     canvas = buildCanvas(text, null);
                     dataURL = canvas.toDataURL("image/png");
-                    setBgHint("图片跨域被污染，这次用纯色。");
+                    setBgHint("跨域污染，改用纯色", true);
                 }
 
                 imgEl.src = dataURL;
@@ -902,11 +970,11 @@
                 bg = next;
                 syncBg();
                 if (bg === "upload") {
-                    setBgHint(uploaded ? "用上传的图片做背景。" : "选一张图片，会压进二维码里。");
+                    setBgHint(uploaded ? "已上传" : "待选图");
                 } else if (bg === "solid") {
-                    setBgHint("白底纯色。");
+                    setBgHint("白底");
                 } else {
-                    setBgHint("图源 loliapi，每次刷新都是新的。");
+                    setBgHint("每次不同");
                 }
                 render();
             }
@@ -945,10 +1013,10 @@
                     uploaded = im;
                     bg = "upload";
                     syncBg();
-                    setBgHint("已使用上传的图片。");
+                    setBgHint("已上传");
                     render();
                 } catch (e) {
-                    setBgHint("这张图读不进来，换一张 JPG 或 PNG 试试。");
+                    setBgHint("读不进来，换 JPG 或 PNG", true);
                 } finally {
                     fileEl.value = "";
                 }
@@ -982,8 +1050,8 @@
                     b.setAttribute("aria-pressed", on ? "true" : "false");
                 });
                 colorHint.textContent = colorMode === "auto"
-                    ? "跟随图片会自动取背景的主色调。"
-                    : "使用自定义颜色 " + rgbToHex(fixedColor) + "。";
+                    ? "自动取色"
+                    : rgbToHex(fixedColor);
             }
 
             document.querySelector('[data-color="auto"]').addEventListener("click", function () {
@@ -1020,15 +1088,22 @@
                 });
             }
 
+            function syncTune() {
+                // 只有拉到 0 才提醒，平时不占版面
+                tuneNote.hidden = !(veil === 0 && boost === 0);
+            }
+
             veilEl.addEventListener("input", function () {
                 veil = Number(veilEl.value) / 100;
                 veilVal.textContent = veilEl.value + "%";
+                syncTune();
                 requestRender();
             });
 
             boostEl.addEventListener("input", function () {
                 boost = Number(boostEl.value) / 100;
                 boostVal.textContent = boostEl.value + "%";
+                syncTune();
                 requestRender();
             });
 
@@ -1036,10 +1111,10 @@
                 document.querySelectorAll('input[name="mode"]').forEach(function (r) {
                     r.checked = r.value === mode;
                 });
-                if (mode === "token") modeHint.textContent = "落地页是现成的静态目录，打不开时才落到 404。";
-                else if (mode === "raw") modeHint.textContent = "不存在的路径，靠 404 页兜底，目录彻底没规律。";
-                else if (mode === "pool") modeHint.textContent = "指向仓库里现成的 150 个外壳页，不经过 404。";
-                else modeHint.textContent = "自己填，可以填别的域名的链接。";
+                if (mode === "token") modeHint.textContent = "静态目录，200";
+                else if (mode === "raw") modeHint.textContent = "靠 404 兜底";
+                else if (mode === "pool") modeHint.textContent = "160 个旧外壳";
+                else modeHint.textContent = "任意链接";
             }
 
             var urlTimer = 0;

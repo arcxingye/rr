@@ -2,8 +2,10 @@
 
 每个目录是一个只含 iframe 的壳，指向某个伪装页：
 - URL 形如 /rr/k3m2p/ ，GitHub Pages 走 index.html，返回 200
-- 静态 HTML 里看不到视频地址，连 rickroll 的页面都还隔一层
+- 静态 HTML 里看不到视频地址，rickroll 还隔一层
 - 目录名随机、不成序列，没法按规律枚举
+- 路径形状也随机：/rr/p/k3m2p/、/rr/2026/09/k3m2p/ 混着来，
+  免得整批链接都是同一个模子
 
 python gen_tokens.py [数量]
 """
@@ -19,6 +21,8 @@ VARIANTS = [
     "loading.html", "live.html",
     "Random/m/c.html", "Random/m/s.html", "Random/m/t.html",
 ]
+# 前置段，装成目录结构
+WORDS = ["p", "v", "s", "n", "m", "id", "go", "x"]
 
 SHELL = """<!doctype html>
 <html lang="zh-CN">
@@ -34,6 +38,7 @@ iframe{{display:block;border:0;width:100%;height:100%}}
 </head>
 <body style="height:100%">
 <iframe id="iframeId" allowfullscreen src="{target}"></iframe>
+<img src="https://count.getloli.com/get/@rickroll" style="display:none">
 </body>
 </html>
 """
@@ -67,11 +72,22 @@ def main():
 
     for i, name in enumerate(names):
         target = VARIANTS[i % len(VARIANTS)]
-        d = os.path.join(ROOT, name)
+        # 三种形状：平铺 / 一层前缀 / 年月归档
+        shape = rng.random()
+        if shape < 0.4:
+            segs = [name]
+        elif shape < 0.75:
+            segs = [rng.choice(WORDS), name]
+        else:
+            segs = [str(rng.choice([2024, 2025, 2026])), "%02d" % rng.randint(1, 12), name]
+
+        d = os.path.join(ROOT, *segs)
         os.makedirs(d, exist_ok=True)
-        # "../" 落回仓库根，target 本身就是相对根写的
+        # 上溯回仓库根，target 本身就是相对根写的
+        rel = "../" * len(segs) + target
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n") as f:
-            f.write(SHELL.format(target="../" + target, title=TITLES[target]))
+            f.write(SHELL.format(target=rel, title=TITLES[target]))
+        names[i] = "/".join(segs)
 
     with open(os.path.join(ROOT, "assets", "tokens.js"), "w", encoding="utf-8", newline="\n") as f:
         f.write("// 由 gen_tokens.py 生成，配合目录里各自的 index.html 使用\n")
