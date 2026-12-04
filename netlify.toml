@@ -1,3 +1,92 @@
 [build]
   command = ""
   publish = "."
+
+# Pretty URLs 会把 /src 映射到 src.html（跳转桩），
+# 这里强制拉回真页面，避免和桩互相跳。
+# 放在 netlify.toml 而不是 _redirects，是因为 Cloudflare 会把 _redirects
+# 当自己的配置解析，而它不认 Netlify 的 "200!" 写法。
+
+[[redirects]]
+  from = "/src"
+  to = "/src/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/qrcode"
+  to = "/qrcode/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/verify"
+  to = "/verify/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/player"
+  to = "/player/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/doc"
+  to = "/doc/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/album"
+  to = "/album/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/loading"
+  to = "/loading/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/live"
+  to = "/live/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/Random/m/c"
+  to = "/Random/m/c/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/Random/m/s"
+  to = "/Random/m/s/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/Random/m/t"
+  to = "/Random/m/t/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/random/m/c"
+  to = "/Random/m/c/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/random/m/s"
+  to = "/Random/m/s/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/random/m/t"
+  to = "/Random/m/t/index.html"
+  status = 200
+  force = true
