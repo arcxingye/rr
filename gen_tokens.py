@@ -17,9 +17,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 CHARS = "abcdefghijkmnpqrstuvwxyz23456789"
 # 循环指向这些页，别让同一条路径总是同一个样子
 VARIANTS = [
-    "verify.html", "player.html", "doc.html", "album.html",
-    "loading.html", "live.html",
-    "Random/m/c.html", "Random/m/s.html", "Random/m/t.html",
+    "verify/", "player/", "doc/", "album/",
+    "loading/", "live/",
+    "Random/m/c/", "Random/m/s/", "Random/m/t/",
 ]
 # 前置段，装成目录结构
 WORDS = ["p", "v", "s", "n", "m", "id", "go", "x"]
@@ -45,15 +45,15 @@ iframe{{display:block;border:0;width:100%;height:100%}}
 
 # 落地页的标题也跟着伪装页走，别统一成一个
 TITLES = {
-    "verify.html": "正在验证…",
-    "player.html": "【MAD】三分钟看完这个夏天",
-    "doc.html": "网盘分享 - 提取码 4k2d",
-    "album.html": "图集 · 9 张",
-    "loading.html": "正在加载…",
-    "live.html": "直播 · 正在进入直播间",
-    "Random/m/c.html": "闲聊群 (128)",
-    "Random/m/s.html": "幸运大转盘",
-    "Random/m/t.html": "距离开场还有",
+    "verify/": "正在验证…",
+    "player/": "【MAD】三分钟看完这个夏天",
+    "doc/": "网盘分享 - 提取码 4k2d",
+    "album/": "图集 · 9 张",
+    "loading/": "正在加载…",
+    "live/": "直播 · 正在进入直播间",
+    "Random/m/c/": "闲聊群 (128)",
+    "Random/m/s/": "幸运大转盘",
+    "Random/m/t/": "距离开场还有",
 }
 
 
