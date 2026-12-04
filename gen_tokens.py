@@ -15,12 +15,10 @@ import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CHARS = "abcdefghijkmnpqrstuvwxyz23456789"
-# 循环指向这些页，别让同一条路径总是同一个样子
-VARIANTS = [
-    "verify/", "player/", "doc/", "album/",
-    "loading/", "live/",
-    "Random/m/c/", "Random/m/s/", "Random/m/t/",
-]
+# 18 岁确认那道门是最强的钩子，新造的落地一律走它。
+# 换口味的那组是固定的：Random/d1-d10 外壳和 404.html 的兜底池，
+# 它们轮换到 verify/player/doc/album/loading/live/m 这些页。
+PRIMARY = "src/"
 # 前置段，装成目录结构
 WORDS = ["p", "v", "s", "n", "m", "id", "go", "x"]
 
@@ -45,6 +43,7 @@ iframe{{display:block;border:0;width:100%;height:100%}}
 
 # 落地页的标题也跟着伪装页走，别统一成一个
 TITLES = {
+    "src/": "您是否已满18岁",
     "verify/": "正在验证…",
     "player/": "【MAD】三分钟看完这个夏天",
     "doc/": "网盘分享 - 提取码 4k2d",
@@ -71,7 +70,8 @@ def main():
         names.append(t)
 
     for i, name in enumerate(names):
-        target = VARIANTS[i % len(VARIANTS)]
+        # 落地一律 18 岁页，d 组外壳和 404 才轮换换口味
+        target = PRIMARY
         # 三种形状：平铺 / 一层前缀 / 年月归档
         shape = rng.random()
         if shape < 0.4:

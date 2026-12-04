@@ -546,10 +546,9 @@
                 }
                 if (mode === "raw") return ORIGIN + salt(7);
                 if (mode === "pool") {
-                    // d 组是带新伪装页的外壳，只有 1..10
-                    var letter = "abcd"[Math.floor(Math.random() * 4)];
-                    var max = letter === "d" ? 10 : 50;
-                    return ORIGIN + "Random/" + letter + (1 + Math.floor(Math.random() * max));
+                    // 固定池只用 a/b/c 那 150 个老外壳，全部落在 18 岁确认
+                    var letter = "abc"[Math.floor(Math.random() * 3)];
+                    return ORIGIN + "Random/" + letter + (1 + Math.floor(Math.random() * 50));
                 }
                 return urlInput.value.trim() || ORIGIN;
             }
@@ -1112,7 +1111,7 @@
                 });
                 if (mode === "token") modeHint.textContent = "静态目录，200";
                 else if (mode === "raw") modeHint.textContent = "靠 404 兜底";
-                else if (mode === "pool") modeHint.textContent = "160 个旧外壳";
+                else if (mode === "pool") modeHint.textContent = "150 个旧外壳";
                 else modeHint.textContent = "任意链接";
             }
 
