@@ -135,6 +135,11 @@
             font-size: 12px;
         }
 
+        .hosts label {
+            font-weight: 500;
+            font-size: 12px;
+        }
+
         .modes label {
             position: relative;
             flex: 1;
@@ -428,6 +433,18 @@
                 <label><input type="radio" name="style" value="dot"> 点段</label>
                 <label><input type="radio" name="style" value="mix"> 混合</label>
             </div>
+            <div class="lhead sub">
+                <span class="label">站点</span>
+                <span class="state" id="hostHint">当前</span>
+            </div>
+            <div class="modes hosts">
+                <label><input type="radio" name="host" value="auto" checked> 当前</label>
+                <label><input type="radio" name="host" value="gh"> GitHub</label>
+                <label><input type="radio" name="host" value="cf"> CF</label>
+                <label><input type="radio" name="host" value="netlify"> Netlify</label>
+                <label><input type="radio" name="host" value="vercel"> Vercel</label>
+                <label><input type="radio" name="host" value="rand"> 随机</label>
+            </div>
         </section>
 
         <section class="card">
@@ -511,11 +528,18 @@
     <script>
         (function () {
             // 站点根：GitHub Pages 是 /rr/，镜像站是 /，由当前地址推出来
-            var ORIGIN = (function () {
+            var SELF_ORIGIN = (function () {
                 var p = location.pathname;
                 var i = p.indexOf("/qrcode/");
                 return location.origin + (i >= 0 ? p.slice(0, i + 1) : "/");
             })();
+            // 同一份仓库的四个入口，路径前缀不同
+            var HOSTS = {
+                gh: "https://arcxingye.github.io/rr/",
+                cf: "https://rr.arcxingye.workers.dev/",
+                netlify: "https://rr-4874.netlify.app/",
+                vercel: "https://rr-arcxingye-7671.vercel.app/"
+            };
             var CHARS = "abcdefghijkmnpqrstuvwxyz23456789";
             var SIZE = 1024;
             var QUIET = 3;
@@ -529,6 +553,7 @@
             var statusEl = document.getElementById("status");
             var modeHint = document.getElementById("modeHint");
             var styleHint = document.getElementById("styleHint");
+            var hostHint = document.getElementById("hostHint");
             var bgHint = document.getElementById("bgHint");
             var colorHint = document.getElementById("colorHint");
             var fileEl = document.getElementById("file");
@@ -544,7 +569,19 @@
             var mode = "token";
             var style = "plain";
             var mixPick = "query";
+            var hostMode = "auto";
+            var hostPick = "cf";
+            var ORIGIN = SELF_ORIGIN;
             var lastEncoded = "";
+
+            function originFor() {
+                if (hostMode === "auto") return SELF_ORIGIN;
+                return HOSTS[hostMode === "rand" ? hostPick : hostMode] || SELF_ORIGIN;
+            }
+
+            function syncOrigin() {
+                ORIGIN = originFor();
+            }
             var bg = "acg";
             var acgImg = null;
             var uploaded = null;
@@ -1018,6 +1055,8 @@
             document.getElementById("reroll").addEventListener("click", function () {
                 if (mode === "custom") mode = "token", syncModes();
                 if (style === "mix") pickMix();
+                if (hostMode === "rand") pickHost();
+                syncOrigin();
                 urlInput.value = makeURL();
                 render();
             });
@@ -1211,7 +1250,48 @@
                     mix: "随机挑一种"
                 }[style] || "原样";
                 styleHint.classList.toggle("bad", false);
+
+                hostHint.textContent = {
+                    auto: "当前",
+                    gh: "GitHub",
+                    cf: "CF",
+                    netlify: "Netlify",
+                    vercel: "Vercel",
+                    rand: "随机"
+                }[hostMode] || "当前";
+                document.querySelectorAll('input[name="host"]').forEach(function (r) {
+                    r.checked = r.value === hostMode;
+                });
             }
+
+            function pickHost() {
+                var pool = ["gh", "cf", "netlify", "vercel"];
+                hostPick = pool[Math.floor(Math.random() * pool.length)];
+            }
+
+            // 换站点时把已有链接的域名一并换掉，别留下旧域名
+            function rebase(u) {
+                for (var k in HOSTS) {
+                    if (u.indexOf(HOSTS[k]) === 0) return ORIGIN + u.slice(HOSTS[k].length);
+                }
+                for (var k2 in HOSTS) {
+                    var bare = HOSTS[k2].replace(/\/$/, "");
+                    if (u.indexOf(bare) === 0) return ORIGIN + u.slice(bare.length).replace(/^\/+/, "");
+                }
+                return u;
+            }
+
+            document.querySelectorAll('input[name="host"]').forEach(function (radio) {
+                radio.addEventListener("change", function () {
+                    hostMode = radio.value;
+                    if (hostMode === "rand") pickHost();
+                    syncOrigin();
+                    if (mode === "custom") urlInput.value = rebase(urlInput.value);
+                    else urlInput.value = makeURL();
+                    syncModes();
+                    render();
+                });
+            });
 
             document.querySelectorAll('input[name="style"]').forEach(function (radio) {
                 radio.addEventListener("change", function () {
@@ -1246,6 +1326,7 @@
                 render();
             });
 
+            syncOrigin();
             urlInput.value = makeURL();
             render();
             syncColor();
