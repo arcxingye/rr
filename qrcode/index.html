@@ -1117,12 +1117,14 @@
 
             async function render() {
                 var text = normalize(urlInput.value);
-                // 输入框留规范地址，二维码里放变形后的那串，改背景不会越滚越长
-                var encoded = applyStyle(addPage(text));
-                encoded = encoded.length > 900 ? text : encoded;
+                // 输入框里放“带页面参数”的规范地址，手动复制也不会丢 ?p=
+                var plain = addPage(text);
+                // 二维码里再套一层写法变形
+                var encoded = applyStyle(plain);
+                encoded = encoded.length > 900 ? plain : encoded;
                 lastEncoded = encoded;
-                // 正在输入时不要回写规范化后的链接，否则光标会跳、字被改
-                if (document.activeElement !== urlInput) urlInput.value = text;
+                // 正在输入时不要回写，否则光标会跳、字被改
+                if (document.activeElement !== urlInput) urlInput.value = plain;
                 var mine = ++seq;
                 if (busy) return;
                 busy = true;

@@ -27,7 +27,9 @@
             position: fixed;
             inset: 0;
             z-index: 0;
-            background: url(https://www.loliapi.com/acg/) center / cover no-repeat;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
             filter: blur(38px) brightness(.3) saturate(.8);
             transform: scale(1.15);
         }
@@ -153,6 +155,7 @@
             height: 100%;
             object-fit: cover;
             background: #000;
+            visibility: hidden;
         }
 
         video::-webkit-media-controls-enclosure {
@@ -162,7 +165,7 @@
 </head>
 
 <body>
-    <div class="bg" aria-hidden="true"></div>
+    <img class="bg" src="https://www.loliapi.com/acg/" alt="" aria-hidden="true">
     <div class="veil" aria-hidden="true"></div>
     <div class="mark" aria-hidden="true">18</div>
     <div class="overlay" id="overlay">

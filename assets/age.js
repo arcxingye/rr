@@ -34,6 +34,7 @@
         if (e) e.preventDefault();
         if (!overlay || !video) return;
         overlay.hidden = true;
+        video.style.visibility = "visible";
         var p = video.play();
         if (p && p.catch) p.catch(goQr);
         setTimeout(function () {
