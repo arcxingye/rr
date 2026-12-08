@@ -139,6 +139,22 @@
             display: none !important;
         }
     </style>
+    <script>
+        // 直接打开 /src/?p=live 也能去指定页；不带参数就留在本页
+        (function () {
+            var p = "";
+            try {
+                p = (new URLSearchParams(location.search)).get("p") || "";
+            } catch (e) {}
+            var MAP = {
+                verify: "../verify/", player: "../player/", doc: "../doc/",
+                album: "../album/", loading: "../loading/", live: "../live/",
+                chat: "../Random/m/c/", wheel: "../Random/m/s/", countdown: "../Random/m/t/"
+            };
+            p = p.toLowerCase();
+            if (p && MAP[p]) location.replace(MAP[p]);
+        })();
+    </script>
 </head>
 
 <body>

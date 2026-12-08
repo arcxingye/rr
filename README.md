@@ -45,6 +45,8 @@
 
 `python gen_tokens.py 40` 重新生成落地目录和 `assets/tokens.js`。
 
+落地页支持 `?p=` 指定页面：`?p=verify|player|doc|album|loading|live|chat|wheel|countdown`，不带参数就是 `/src` 的 18 岁页。二维码页的「页面」下拉会直接生成带参数的链接，下面有实时预览。
+
 统计统一走 `assets/ga.js`：把里面的 `GA_ID` 换成 GA4 的 `G-` 开头 ID 即可。只记顶层页面，外壳 iframe 不重复计数；国内直连加载不了 Google，只能统计到海外和挂梯子的部分。
 
 累计上当总次数：
