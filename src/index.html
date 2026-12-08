@@ -189,19 +189,18 @@
         }
 
         function buttonClick2(event) {
-            // 落地页常被外壳 iframe 套着，只改 window.location 会留在框里，
-            // 广告和地址栏都以为还在 github.io；这里直接导航顶层窗口
+            // 用带 rel=noreferrer 的链接跳顶层：
+            // 既不留地址栏里的外壳路径，也不让目标站读到上一个网址，
+            // 同时不影响页面自己的视频/图片请求带 referer
             var url = "https://xingye.me/game/";
-            try {
-                if (window.top && window.top !== window.self) {
-                    window.top.location.href = url;
-                    return;
-                }
-            } catch (e) {}
-            if (window.top !== window.self) {
-                if (window.open(url, "_top")) return;
-            }
-            window.location.href = url;
+            var a = document.createElement("a");
+            a.href = url;
+            a.target = "_top";
+            a.rel = "noreferrer";
+            a.style.display = "none";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
         }
 
         function videoClick(event) {
