@@ -145,5 +145,22 @@ window.RR_LANG.nl = {
     "换一个": "Nog een",
     "页面": "Pagina",
     "预览": "Voorbeeld",
-    "被骗了？复制新的链接，骗你的朋友！": "Erin getrapt? Kopieer een nieuwe link en plaag je vrienden!"
+    "被骗了？复制新的链接，骗你的朋友！": "Erin getrapt? Kopieer een nieuwe link en plaag je vrienden!",
+    "图源没取到，改用纯色": "Afbeelding mislukt; effen kleur",
+    "链接太长或生成失败": "Link te lang of mislukt",
+    "跨域污染，改用纯色": "Cross-origin; effen kleur",
+    "已复制": "Gekopieerd",
+    "请手动复制": "Handmatig kopiëren",
+    "已上传": "Geüpload",
+    "待选图": "Kies een afbeelding",
+    "白底": "Wit",
+    "读不进来，换 JPG 或 PNG": "Niet leesbaar; JPG of PNG",
+    "靠 404 兜底": "Via 404",
+    "150 个旧外壳": "150 oude shells",
+    "任意链接": "Elke link",
+    "加 ?s=": "?s= toevoegen",
+    "百分号": "Percentage",
+    "前缀 + 回退": "Voorvoegsel + terug",
+    "随机挑一种": "Willekeurig",
+    "自动取色": "Auto"
 };

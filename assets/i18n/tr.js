@@ -145,5 +145,22 @@ window.RR_LANG.tr = {
     "换一个": "Başka",
     "页面": "Sayfa",
     "预览": "Önizleme",
-    "被骗了？复制新的链接，骗你的朋友！": "Kandırıldın mı? Yeni bir bağlantı kopyala ve arkadaşlarını kandır!"
+    "被骗了？复制新的链接，骗你的朋友！": "Kandırıldın mı? Yeni bir bağlantı kopyala ve arkadaşlarını kandır!",
+    "图源没取到，改用纯色": "Görsel alınamadı; düz renk",
+    "链接太长或生成失败": "Bağlantı çok uzun veya hata",
+    "跨域污染，改用纯色": "Çapraz kaynak; düz renk",
+    "已复制": "Kopyalandı",
+    "请手动复制": "Elle kopyalayın",
+    "已上传": "Yüklendi",
+    "待选图": "Görsel seç",
+    "白底": "Beyaz",
+    "读不进来，换 JPG 或 PNG": "Okunamıyor; JPG/PNG deneyin",
+    "靠 404 兜底": "404 üzerinden",
+    "150 个旧外壳": "150 eski kabuk",
+    "任意链接": "Herhangi bir bağlantı",
+    "加 ?s=": "?s= ekle",
+    "百分号": "Yüzde",
+    "前缀 + 回退": "Önek + geri",
+    "随机挑一种": "Rastgele",
+    "自动取色": "Otomatik"
 };

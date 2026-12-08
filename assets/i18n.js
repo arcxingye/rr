@@ -24,6 +24,8 @@
     }
 
     var LANG = pick();
+    // 动态文字用：语言包没到或没这个词就原样返回
+    window.RR_T = window.RR_T || function (s) { return s; };
     if (LANG === "zh" || LANG === "zh-hans" || LANG === "zh-hant") return;
 
     var me = document.currentScript;
@@ -80,6 +82,16 @@
             document.documentElement.classList.add("rtl");
         }
         document.documentElement.lang = LANG;
+
+        window.RR_T = function (s) {
+            if (dict[s] !== undefined) return dict[s];
+            var en = window.RR_LANG && window.RR_LANG.en;
+            if (en && en[s] !== undefined) return en[s];
+            return s;
+        };
+        try {
+            document.dispatchEvent(new Event("rr:i18n"));
+        } catch (e) {}
     }
 
     var s = document.createElement("script");

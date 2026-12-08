@@ -145,5 +145,22 @@ window.RR_LANG.id = {
     "换一个": "Lainnya",
     "页面": "Halaman",
     "预览": "Pratinjau",
-    "被骗了？复制新的链接，骗你的朋友！": "Kena prank? Salin tautan baru dan prank temanmu!"
+    "被骗了？复制新的链接，骗你的朋友！": "Kena prank? Salin tautan baru dan prank temanmu!",
+    "图源没取到，改用纯色": "Gambar gagal; warna solid",
+    "链接太长或生成失败": "Tautan terlalu panjang atau gagal",
+    "跨域污染，改用纯色": "Lintas origin; warna solid",
+    "已复制": "Disalin",
+    "请手动复制": "Salin manual",
+    "已上传": "Terunggah",
+    "待选图": "Pilih gambar",
+    "白底": "Putih",
+    "读不进来，换 JPG 或 PNG": "Tidak terbaca; coba JPG/PNG",
+    "靠 404 兜底": "Lewat 404",
+    "150 个旧外壳": "150 cangkang lama",
+    "任意链接": "Tautan apa saja",
+    "加 ?s=": "Tambah ?s=",
+    "百分号": "Persen",
+    "前缀 + 回退": "Awalan + mundur",
+    "随机挑一种": "Acak",
+    "自动取色": "Otomatis"
 };

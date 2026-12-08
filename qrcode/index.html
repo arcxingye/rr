@@ -661,6 +661,10 @@
             var ORIGIN = SELF_ORIGIN;
             var lastEncoded = "";
 
+            function T(s) {
+                return window.RR_T ? window.RR_T(s) : s;
+            }
+
             function originFor() {
                 if (hostMode === "auto") return SELF_ORIGIN;
                 return HOSTS[hostMode === "rand" ? hostPick : hostMode] || SELF_ORIGIN;
@@ -1128,13 +1132,13 @@
                 var mine = ++seq;
                 if (busy) return;
                 busy = true;
-                setStatus("正在生成…");
+                setStatus(T("正在生成…"));
 
                 var im = null;
                 try {
                     im = await pickBackground();
                 } catch (e) {
-                    setBgHint("图源没取到，改用纯色", true);
+                    setBgHint(T("图源没取到，改用纯色"), true);
                 }
                 if (mine !== seq) { busy = false; render(); return; }
 
@@ -1145,7 +1149,7 @@
                     canvas = buildCanvas(encoded, im);
                 } catch (e) {
                     busy = false;
-                    setStatus("链接太长或生成失败");
+                    setStatus(T("链接太长或生成失败"));
                     return;
                 }
 
@@ -1155,7 +1159,7 @@
                 } catch (e) {
                     canvas = buildCanvas(encoded, null);
                     dataURL = canvas.toDataURL("image/png");
-                    setBgHint("跨域污染，改用纯色", true);
+                    setBgHint(T("跨域污染，改用纯色"), true);
                 }
 
                 imgEl.src = dataURL;
@@ -1186,12 +1190,12 @@
             copyEl.addEventListener("click", async function () {
                 try {
                     await navigator.clipboard.writeText(lastEncoded || normalize(urlInput.value));
-                    copyEl.textContent = "已复制";
+                    copyEl.textContent = T("已复制");
                 } catch (e) {
                     urlInput.select();
-                    copyEl.textContent = "请手动复制";
+                    copyEl.textContent = T("请手动复制");
                 }
-                setTimeout(function () { copyEl.textContent = "复制链接"; }, 1400);
+                setTimeout(function () { copyEl.textContent = T("复制链接"); }, 1400);
             });
 
             function syncBg() {
@@ -1207,11 +1211,11 @@
                 bg = next;
                 syncBg();
                 if (bg === "upload") {
-                    setBgHint(uploaded ? "已上传" : "待选图");
+                    setBgHint(T(uploaded ? "已上传" : "待选图"));
                 } else if (bg === "solid") {
-                    setBgHint("白底");
+                    setBgHint(T("白底"));
                 } else {
-                    setBgHint("每次不同");
+                    setBgHint(T("每次不同"));
                 }
                 render();
             }
@@ -1250,10 +1254,10 @@
                     uploaded = im;
                     bg = "upload";
                     syncBg();
-                    setBgHint("已上传");
+                    setBgHint(T("已上传"));
                     render();
                 } catch (e) {
-                    setBgHint("读不进来，换 JPG 或 PNG", true);
+                    setBgHint(T("读不进来，换 JPG 或 PNG"), true);
                 } finally {
                     fileEl.value = "";
                 }
@@ -1287,7 +1291,7 @@
                     b.setAttribute("aria-pressed", on ? "true" : "false");
                 });
                 colorHint.textContent = colorMode === "auto"
-                    ? "自动取色"
+                    ? T("自动取色")
                     : rgbToHex(fixedColor);
             }
 
@@ -1351,29 +1355,29 @@
                 document.querySelectorAll('input[name="style"]').forEach(function (r) {
                     r.checked = r.value === style;
                 });
-                if (mode === "token") modeHint.textContent = "静态目录，200";
-                else if (mode === "raw") modeHint.textContent = "靠 404 兜底";
-                else if (mode === "pool") modeHint.textContent = "150 个旧外壳";
-                else modeHint.textContent = "任意链接";
+                if (mode === "token") modeHint.textContent = T("静态目录，200");
+                else if (mode === "raw") modeHint.textContent = T("靠 404 兜底");
+                else if (mode === "pool") modeHint.textContent = T("150 个旧外壳");
+                else modeHint.textContent = T("任意链接");
 
-                styleHint.textContent = {
+                styleHint.textContent = T({
                     plain: "原样",
                     query: "加 ?s=",
                     hash: "#/watch/",
                     enc: "百分号",
                     dot: "前缀 + 回退",
                     mix: "随机挑一种"
-                }[style] || "原样";
+                }[style] || "原样");
                 styleHint.classList.toggle("bad", false);
 
-                hostHint.textContent = {
+                hostHint.textContent = T({
                     auto: "当前",
                     gh: "GitHub",
                     cf: "CF",
                     netlify: "Netlify",
                     vercel: "Vercel",
                     rand: "随机"
-                }[hostMode] || "当前";
+                }[hostMode] || "当前");
                 document.querySelectorAll('input[name="host"]').forEach(function (r) {
                     r.checked = r.value === hostMode;
                 });
@@ -1447,6 +1451,16 @@
                 render();
             });
 
+            document.addEventListener("rr:i18n", function () {
+                syncModes();
+                syncPage();
+                syncColor();
+                if (lastEncoded) setStatus(lastEncoded);
+                if (bg === "upload") setBgHint(T(uploaded ? "已上传" : "待选图"));
+                else if (bg === "solid") setBgHint(T("白底"));
+                else setBgHint(T("每次不同"));
+            });
+
             syncOrigin();
             syncPage();
             urlInput.value = makeURL();
@@ -1455,7 +1469,7 @@
             syncBg();
         })();
     </script>
-<script src="../assets/i18n.js"></script>
+<script src="../assets/i18n.js?v=2"></script>
 </body>
 
 </html>

@@ -145,5 +145,22 @@ window.RR_LANG.vi = {
     "换一个": "Cái khác",
     "页面": "Trang",
     "预览": "Xem trước",
-    "被骗了？复制新的链接，骗你的朋友！": "Bị lừa rồi? Sao chép liên kết mới và lừa bạn bè đi!"
+    "被骗了？复制新的链接，骗你的朋友！": "Bị lừa rồi? Sao chép liên kết mới và lừa bạn bè đi!",
+    "图源没取到，改用纯色": "Không tải được ảnh; màu đơn sắc",
+    "链接太长或生成失败": "Liên kết quá dài hoặc lỗi",
+    "跨域污染，改用纯色": "Khác nguồn; màu đơn sắc",
+    "已复制": "Đã sao chép",
+    "请手动复制": "Sao chép thủ công",
+    "已上传": "Đã tải lên",
+    "待选图": "Chọn ảnh",
+    "白底": "Trắng",
+    "读不进来，换 JPG 或 PNG": "Không đọc được; thử JPG/PNG",
+    "靠 404 兜底": "Qua 404",
+    "150 个旧外壳": "150 vỏ cũ",
+    "任意链接": "Liên kết bất kỳ",
+    "加 ?s=": "Thêm ?s=",
+    "百分号": "Phần trăm",
+    "前缀 + 回退": "Tiền tố + lùi",
+    "随机挑一种": "Ngẫu nhiên",
+    "自动取色": "Tự động"
 };

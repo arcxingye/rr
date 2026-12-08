@@ -144,5 +144,22 @@ window.RR_LANG.en = {
     "换一个": "Another one",
     "页面": "Page",
     "预览": "Preview",
-    "被骗了？复制新的链接，骗你的朋友！": "Got pranked? Copy a fresh link and prank your friends!"
+    "被骗了？复制新的链接，骗你的朋友！": "Got pranked? Copy a fresh link and prank your friends!",
+    "图源没取到，改用纯色": "Image source failed; using a solid color",
+    "链接太长或生成失败": "Link too long or generation failed",
+    "跨域污染，改用纯色": "Cross-origin blocked; using a solid color",
+    "已复制": "Copied",
+    "请手动复制": "Copy manually",
+    "已上传": "Uploaded",
+    "待选图": "Choose an image",
+    "白底": "White",
+    "读不进来，换 JPG 或 PNG": "Can't read it; try JPG or PNG",
+    "靠 404 兜底": "Falls back to 404",
+    "150 个旧外壳": "150 old shells",
+    "任意链接": "Any link",
+    "加 ?s=": "Append ?s=",
+    "百分号": "Percent-encoded",
+    "前缀 + 回退": "Prefix + backtrack",
+    "随机挑一种": "Pick one at random",
+    "自动取色": "Auto color"
 };

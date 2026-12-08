@@ -145,5 +145,22 @@ window.RR_LANG.it = {
     "换一个": "Un altro",
     "页面": "Pagina",
     "预览": "Anteprima",
-    "被骗了？复制新的链接，骗你的朋友！": "Ti hanno fregato? Copia un nuovo link e frega i tuoi amici!"
+    "被骗了？复制新的链接，骗你的朋友！": "Ti hanno fregato? Copia un nuovo link e frega i tuoi amici!",
+    "图源没取到，改用纯色": "Immagine non caricata; tinta unita",
+    "链接太长或生成失败": "Link troppo lungo o errore",
+    "跨域污染，改用纯色": "Cross-origin; tinta unita",
+    "已复制": "Copiato",
+    "请手动复制": "Copia manualmente",
+    "已上传": "Caricato",
+    "待选图": "Scegli un'immagine",
+    "白底": "Bianco",
+    "读不进来，换 JPG 或 PNG": "Illegibile; usa JPG o PNG",
+    "靠 404 兜底": "Passa dal 404",
+    "150 个旧外壳": "150 vecchi gusci",
+    "任意链接": "Qualsiasi link",
+    "加 ?s=": "Aggiungi ?s=",
+    "百分号": "Percentuale",
+    "前缀 + 回退": "Prefisso + ritorno",
+    "随机挑一种": "A caso",
+    "自动取色": "Auto"
 };
