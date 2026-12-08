@@ -144,5 +144,6 @@ window.RR_LANG.pt = {
     "页面加载中，不用操作": "Carregando, não precisa fazer nada.",
     "换一个": "Outro",
     "页面": "Página",
-    "预览": "Prévia"
+    "预览": "Prévia",
+    "被骗了？复制新的链接，骗你的朋友！": "Caiu na pegadinha? Copie um link novo e engane seus amigos!"
 };

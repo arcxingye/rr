@@ -6,7 +6,7 @@
     <script src="../assets/ga.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#111111">
-    <title>rr 二维码</title>
+    <title>RickRoll</title>
     <style>
         :root {
             --bg: #101012;
@@ -139,7 +139,8 @@
 
         .peek {
             position: relative;
-            height: 300px;
+            height: 260px;
+            margin-top: 10px;
             overflow: hidden;
             background: #0c0c0e;
             border: 1px solid var(--line);
@@ -160,6 +161,7 @@
 
         .modes {
             display: flex;
+            flex-wrap: wrap;
             gap: 6px;
             margin-top: 10px;
         }
@@ -181,12 +183,12 @@
 
         .modes label {
             position: relative;
-            flex: 1;
+            flex: 1 0 auto;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             height: 32px;
-            padding: 0 4px;
+            padding: 0 8px;
             border: 1px solid var(--line);
             border-radius: 8px;
             color: var(--muted);
@@ -440,8 +442,8 @@
 <body>
     <main>
         <header>
-            <h1>二维码</h1>
-            <p class="sub">随机背景 · 本地生成</p>
+            <h1>RickRoll</h1>
+            <p class="sub">被骗了？复制新的链接，骗你的朋友！</p>
         </header>
 
         <section class="card">
@@ -502,6 +504,11 @@
                     <option value="countdown">开播倒计时</option>
                 </select>
             </div>
+            <div class="lhead sub">
+                <span class="label">预览</span>
+                <span class="state" id="pvHint">18 岁确认</span>
+            </div>
+            <div class="peek"><iframe id="pv" title=""></iframe></div>
         </section>
 
         <section class="card">
@@ -554,14 +561,6 @@
             <button id="refresh" class="btn ghost" type="button">换背景</button>
         </div>
         <p class="note">微信里长按图片即可保存</p>
-
-        <section class="card">
-            <div class="lhead">
-                <span class="label">预览</span>
-                <span class="state" id="pvHint">18 岁确认</span>
-            </div>
-            <div class="peek"><iframe id="pv" title=""></iframe></div>
-        </section>
 
         <section class="card">
             <div class="lhead">

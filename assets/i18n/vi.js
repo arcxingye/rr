@@ -144,5 +144,6 @@ window.RR_LANG.vi = {
     "页面加载中，不用操作": "Đang tải, không cần làm gì.",
     "换一个": "Cái khác",
     "页面": "Trang",
-    "预览": "Xem trước"
+    "预览": "Xem trước",
+    "被骗了？复制新的链接，骗你的朋友！": "Bị lừa rồi? Sao chép liên kết mới và lừa bạn bè đi!"
 };

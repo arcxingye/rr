@@ -144,5 +144,6 @@ window.RR_LANG.tr = {
     "页面加载中，不用操作": "Yükleniyor, bir şey yapmanız gerekmiyor.",
     "换一个": "Başka",
     "页面": "Sayfa",
-    "预览": "Önizleme"
+    "预览": "Önizleme",
+    "被骗了？复制新的链接，骗你的朋友！": "Kandırıldın mı? Yeni bir bağlantı kopyala ve arkadaşlarını kandır!"
 };

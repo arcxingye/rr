@@ -144,5 +144,6 @@ window.RR_LANG.pl = {
     "页面加载中，不用操作": "Ładowanie, nic nie rób.",
     "换一个": "Inny",
     "页面": "Strona",
-    "预览": "Podgląd"
+    "预览": "Podgląd",
+    "被骗了？复制新的链接，骗你的朋友！": "Dałeś się nabrać? Skopiuj nowy link i nabierz znajomych!"
 };

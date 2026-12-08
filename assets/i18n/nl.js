@@ -144,5 +144,6 @@ window.RR_LANG.nl = {
     "页面加载中，不用操作": "Laden, niets doen.",
     "换一个": "Nog een",
     "页面": "Pagina",
-    "预览": "Voorbeeld"
+    "预览": "Voorbeeld",
+    "被骗了？复制新的链接，骗你的朋友！": "Erin getrapt? Kopieer een nieuwe link en plaag je vrienden!"
 };

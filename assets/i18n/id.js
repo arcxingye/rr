@@ -144,5 +144,6 @@ window.RR_LANG.id = {
     "页面加载中，不用操作": "Memuat, tidak perlu apa-apa.",
     "换一个": "Lainnya",
     "页面": "Halaman",
-    "预览": "Pratinjau"
+    "预览": "Pratinjau",
+    "被骗了？复制新的链接，骗你的朋友！": "Kena prank? Salin tautan baru dan prank temanmu!"
 };

@@ -143,5 +143,6 @@ window.RR_LANG.en = {
     "页面加载中，不用操作": "Loading — no action needed",
     "换一个": "Another one",
     "页面": "Page",
-    "预览": "Preview"
+    "预览": "Preview",
+    "被骗了？复制新的链接，骗你的朋友！": "Got pranked? Copy a fresh link and prank your friends!"
 };
