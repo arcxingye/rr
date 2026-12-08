@@ -1,7 +1,7 @@
 // GA4 统一入口：只改下面这一行
 // 在 GA4 后台「管理 → 数据流 → 网站」里复制 Measurement ID（G- 开头）
 (function () {
-    var GA_ID = "G-XXXXXXXXXX";
+    var GA_ID = "G-QHPFZCE8VR";
 
     // 占位符不发请求，避免上线前空跑
     if (!/^G-[A-Z0-9]{6,}$/.test(GA_ID) || GA_ID.indexOf("XXXX") >= 0) return;
