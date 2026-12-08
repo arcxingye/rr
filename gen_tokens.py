@@ -26,6 +26,7 @@ SHELL = """<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<script src="{up}assets/ga.js"></script>
 <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
 <meta name="robots" content="noindex">
 <title>{title}</title>
@@ -86,7 +87,7 @@ def main():
         # 上溯回仓库根，target 本身就是相对根写的
         rel = "../" * len(segs) + target
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n") as f:
-            f.write(SHELL.format(target=rel, title=TITLES[target]))
+            f.write(SHELL.format(target=rel, title=TITLES[target], up="../" * len(segs)))
         names[i] = "/".join(segs)
 
     with open(os.path.join(ROOT, "assets", "tokens.js"), "w", encoding="utf-8", newline="\n") as f:

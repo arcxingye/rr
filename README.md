@@ -45,6 +45,8 @@
 
 `python gen_tokens.py 40` 重新生成落地目录和 `assets/tokens.js`。
 
+统计统一走 `assets/ga.js`：把里面的 `GA_ID` 换成 GA4 的 `G-` 开头 ID 即可。只记顶层页面，外壳 iframe 不重复计数；国内直连加载不了 Google，只能统计到海外和挂梯子的部分。
+
 累计上当总次数：
 
 ![rickroll](https://count.getloli.com/get/@rickroll)
