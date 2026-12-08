@@ -2,6 +2,9 @@
 (function () {
     var MAP = {
         src: "src/",
+        src2: "src/b/",
+        src3: "src/c/",
+        src4: "src/d/",
         verify: "verify/",
         player: "player/",
         doc: "doc/",
