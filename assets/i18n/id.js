@@ -142,5 +142,7 @@ window.RR_LANG.id = {
     "链接已更新": "Tautan diperbarui",
     "原地址失效了，正在带你去最新的页面": "Alamat lama kedaluwarsa. Mengantar ke halaman terbaru.",
     "页面加载中，不用操作": "Memuat, tidak perlu apa-apa.",
-    "换一个": "Lainnya"
+    "换一个": "Lainnya",
+    "页面": "Halaman",
+    "预览": "Pratinjau"
 };

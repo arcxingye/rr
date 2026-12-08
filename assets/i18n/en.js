@@ -141,5 +141,7 @@ window.RR_LANG.en = {
     "链接已更新": "Link updated",
     "原地址失效了，正在带你去最新的页面": "The old address expired. Taking you to the latest page.",
     "页面加载中，不用操作": "Loading — no action needed",
-    "换一个": "Another one"
+    "换一个": "Another one",
+    "页面": "Page",
+    "预览": "Preview"
 };

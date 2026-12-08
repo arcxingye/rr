@@ -38,6 +38,7 @@ iframe{{display:block;border:0;width:100%;height:100%}}
 <body style="height:100%">
 <iframe id="iframeId" allowfullscreen src="{target}"></iframe>
 <img src="https://count.getloli.com/get/@rickroll" style="display:none">
+<script src="{up}assets/pick.js"></script>
 </body>
 </html>
 """

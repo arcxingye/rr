@@ -120,17 +120,22 @@
             <div class="bar"><i></i></div>
         </div>
         <p class="tip">页面加载中，不用操作</p>
-        <button class="again" id="again" type="button">换一个</button>
     </div>
 
     <script type="text/javascript">
-        // 404 兜底：随机路径进来后，再随便拐进一个伪装页，
-        // 这样二维码指向的地址和最终看到的页面永远对不上。
-        var POOL = [
-            "verify/", "player/", "doc/", "album/",
-            "loading/", "live/",
-            "Random/m/c/", "Random/m/s/", "Random/m/t/"
-        ];
+        // 404 兜底：默认去 18 岁页，?p= 指定就拐去对应诱饵页，不再随机
+        var MAP = {
+            src: "src/",
+            verify: "verify/",
+            player: "player/",
+            doc: "doc/",
+            album: "album/",
+            loading: "loading/",
+            live: "live/",
+            chat: "Random/m/c/",
+            wheel: "Random/m/s/",
+            countdown: "Random/m/t/"
+        };
         var left = 1.7;
         var code = document.getElementById("code");
 
@@ -141,9 +146,20 @@
             return i >= 0 ? p.slice(0, i + 4) : "/";
         }
 
-        function pick() {
-            var n = Math.floor(Math.random() * POOL.length);
-            location.replace(here() + POOL[n]);
+        function aim() {
+            var p = "";
+            try {
+                p = (new URLSearchParams(location.search)).get("p") || "";
+            } catch (e) {
+                var m = location.search.match(/[?&]p=([^&]+)/);
+                p = m ? decodeURIComponent(m[1]) : "";
+            }
+            p = p.toLowerCase();
+            return MAP[p] || MAP.src;
+        }
+
+        function go() {
+            location.replace(here() + aim());
         }
 
         function token() {
@@ -153,12 +169,7 @@
         }
 
         code.textContent = token();
-        setTimeout(pick, left * 1000);
-
-        document.getElementById("again").addEventListener("click", function (e) {
-            e.stopPropagation();
-            pick();
-        });
+        setTimeout(go, left * 1000);
     </script>
 <script src="assets/i18n.js"></script>
 </body>

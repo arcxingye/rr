@@ -142,5 +142,7 @@ window.RR_LANG.de = {
     "链接已更新": "Link aktualisiert",
     "原地址失效了，正在带你去最新的页面": "Die alte Adresse ist abgelaufen. Wir bringen Sie zur neuen Seite.",
     "页面加载中，不用操作": "Lädt – nichts zu tun.",
-    "换一个": "Noch eins"
+    "换一个": "Noch eins",
+    "页面": "Seite",
+    "预览": "Vorschau"
 };

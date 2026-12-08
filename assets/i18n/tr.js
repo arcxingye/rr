@@ -142,5 +142,7 @@ window.RR_LANG.tr = {
     "链接已更新": "Bağlantı güncellendi",
     "原地址失效了，正在带你去最新的页面": "Eski adresin süresi doldu. Yeni sayfaya götürüyoruz.",
     "页面加载中，不用操作": "Yükleniyor, bir şey yapmanız gerekmiyor.",
-    "换一个": "Başka"
+    "换一个": "Başka",
+    "页面": "Sayfa",
+    "预览": "Önizleme"
 };

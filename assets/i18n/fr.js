@@ -142,5 +142,7 @@ window.RR_LANG.fr = {
     "链接已更新": "Lien mis à jour",
     "原地址失效了，正在带你去最新的页面": "L'ancienne adresse a expiré. Direction la nouvelle page.",
     "页面加载中，不用操作": "Chargement, rien à faire.",
-    "换一个": "Un autre"
+    "换一个": "Un autre",
+    "页面": "Page",
+    "预览": "Aperçu"
 };

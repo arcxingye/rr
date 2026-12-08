@@ -142,5 +142,7 @@ window.RR_LANG.vi = {
     "链接已更新": "Liên kết đã cập nhật",
     "原地址失效了，正在带你去最新的页面": "Địa chỉ cũ đã hết hạn. Đang đưa bạn đến trang mới.",
     "页面加载中，不用操作": "Đang tải, không cần làm gì.",
-    "换一个": "Cái khác"
+    "换一个": "Cái khác",
+    "页面": "Trang",
+    "预览": "Xem trước"
 };

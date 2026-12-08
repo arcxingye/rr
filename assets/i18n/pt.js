@@ -142,5 +142,7 @@ window.RR_LANG.pt = {
     "链接已更新": "Link atualizado",
     "原地址失效了，正在带你去最新的页面": "O endereço antigo expirou. Levando você à página nova.",
     "页面加载中，不用操作": "Carregando, não precisa fazer nada.",
-    "换一个": "Outro"
+    "换一个": "Outro",
+    "页面": "Página",
+    "预览": "Prévia"
 };

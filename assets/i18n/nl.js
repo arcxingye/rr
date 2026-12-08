@@ -142,5 +142,7 @@ window.RR_LANG.nl = {
     "链接已更新": "Link bijgewerkt",
     "原地址失效了，正在带你去最新的页面": "Het oude adres is verlopen. We gaan naar de nieuwe pagina.",
     "页面加载中，不用操作": "Laden, niets doen.",
-    "换一个": "Nog een"
+    "换一个": "Nog een",
+    "页面": "Pagina",
+    "预览": "Voorbeeld"
 };
